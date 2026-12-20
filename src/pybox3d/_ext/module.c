@@ -18,7 +18,7 @@
 #include "py_character.h"
 #include "py_compat.h"
 
-#define PYBOX3D_VERSION "2026b0"
+#define PYBOX3D_VERSION "2026c0"
 
 static PyModuleDef pybox3d_module = {
     PyModuleDef_HEAD_INIT,
