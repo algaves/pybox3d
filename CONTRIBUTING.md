@@ -95,4 +95,4 @@ features, and organize development toward upcoming releases:
 ## License
 
 By contributing, you agree your contribution is licensed under this
-project's [0BSD license](LICENSE.md).
+project's [zlib license](LICENSE.md).

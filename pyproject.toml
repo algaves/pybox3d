@@ -9,7 +9,7 @@ authors = [
 ]
 requires-python = ">=3.8"
 dependencies = ["numpy>=1.24"]
-license = "0BSD"
+license = "Zlib"
 license-files = ["LICENSE.md"]
 keywords = ["physics", "3d", "collision", "rigid-body", "box", "cpython-c-api"]
 classifiers = [

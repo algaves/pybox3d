@@ -9,7 +9,7 @@
 ![Python - Implementation](https://img.shields.io/pypi/implementation/pybox3d?style=flat-square)
 ![PyPI - Wheel](https://img.shields.io/pypi/wheel/pybox3d?style=flat-square)
 ![Docs](https://img.shields.io/badge/docs-sphinx-blue?style=flat-square)
-![License](https://img.shields.io/badge/license-0BSD-green?style=flat-square)
+![License](https://img.shields.io/badge/license-Zlib-green?style=flat-square)
 
 `libbox3d` is a standalone C11 library with zero Python dependency. `pybox3d`
 wraps it directly via the CPython C API (no ctypes, cffi, pybind11, or
@@ -85,7 +85,7 @@ uv run mypy              # type-check
 
 ## License
 
-BSD Zero Clause License (0BSD). See [LICENSE.md](LICENSE.md).
+zlib License. See [LICENSE.md](LICENSE.md).
 
 ---
 
