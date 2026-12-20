@@ -11,10 +11,27 @@ requires-python = ">=3.8"
 dependencies = ["numpy>=1.24"]
 license = "Zlib"
 license-files = ["LICENSE.md"]
-keywords = ["physics", "3d", "collision", "rigid-body", "box", "cpython-c-api"]
+keywords = [
+    "physics",
+    "physics-engine",
+    "3d",
+    "rigid-body",
+    "collision-detection",
+    "simulation",
+    "joints",
+    "c11",
+    "cpython-c-api",
+    "numpy",
+]
 classifiers = [
     "Development Status :: 4 - Beta",
     "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "Operating System :: MacOS",
+    "Operating System :: Microsoft :: Windows",
+    "Operating System :: POSIX",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: C",
     "Programming Language :: Python :: 3",
     "Programming Language :: Python :: 3.8",
     "Programming Language :: Python :: 3.9",
@@ -24,10 +41,11 @@ classifiers = [
     "Programming Language :: Python :: 3.13",
     "Programming Language :: Python :: 3.14",
     "Programming Language :: Python :: 3.15",
-    "Programming Language :: C",
+    "Programming Language :: Python :: Implementation :: CPython",
     "Topic :: Games/Entertainment :: Simulation",
     "Topic :: Scientific/Engineering :: Physics",
-    "Operating System :: OS Independent",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+    "Typing :: Typed",
 ]
 
 [project.urls]
