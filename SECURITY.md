@@ -26,7 +26,7 @@ Please include:
 
 ## Supported versions
 
-This project is pre-1.0 (see [TODO.md](TODO.md)/[docs/roadmap.md](docs/roadmap.md)
+This project is pre-1.0 (see [docs/roadmap.md](docs/roadmap.md)
 for what's landed) with no semantic-versioning commitment yet and a single
 rolling release line -- there's no supported-version matrix to consult.
 Security fixes land against the latest release; if you're on an older

@@ -5,7 +5,8 @@ keep both in sync when either changes.
 
 All notable changes to `pybox3d` are documented here. Loosely follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
-See [TODO.md](TODO.md) for what's still missing.
+See [docs/roadmap.md](docs/roadmap.md) and
+[GitHub Issues](https://github.com/algaves/pybox3d/issues) for planned work.
 
 ## [Unreleased]
 

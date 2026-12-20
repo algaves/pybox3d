@@ -99,7 +99,7 @@ uv run mypy              # type-check
 - [Documentation](https://algaves.github.io/pybox3d/) -- full API reference
 - [Examples](examples/) -- runnable demos
 - [Changelog](CHANGELOG.md)
-- [TODO](TODO.md) -- missing features, tracked against Box2D 3D
+- [Roadmap](docs/roadmap.md) & [Issues / Milestones](https://github.com/algaves/pybox3d/issues) -- planned features and active tracking
 - [Known v1 limitations](docs/limitations.md) -- documented scope cuts
 
 ## License
