@@ -2,43 +2,45 @@
 
 ## Requirements
 
-- Python 3.10+
-- NumPy 1.24+ (a runtime dependency, installed automatically with
-  `pybox3d` — see [NumPy interop](numpy-interop.md))
+- Python 3.8+
+- NumPy 1.24+ (installed automatically as a runtime dependency; see
+  [NumPy interop](numpy-interop.md))
 - [`uv`](https://docs.astral.sh/uv/) (recommended) or `pip`
-- A C compiler and CMake (used by the `scikit-build-core` build backend,
-  only needed when installing from source)
+- A C compiler and CMake (only needed when building from source via
+  `scikit-build-core`)
 
 ## Prebuilt wheels
 
-`pybox3d` ships prebuilt wheels for Python 3.10-3.14 on:
+`pybox3d` ships prebuilt wheels for Python 3.8-3.15 on:
 
-- **Windows**: x86_64 (`win_amd64`), ARM64 (`win_arm64`, build-only --
-  see note below)
+- **Windows**: x86_64 (`win_amd64`), ARM64 (`win_arm64`, starts at Python 3.9)
 - **Linux, `manylinux`**: x86_64, ARM64 (`aarch64`), ARMv7 (`armv7l`),
   PPC64LE (`ppc64le`), RISC-V (`riscv64`)
 - **Linux, `musllinux`** (e.g. Alpine): x86_64, ARM64 (`aarch64`), ARMv7
-  (`armv7l`), PPC64LE (`ppc64le`) -- no musllinux wheel for RISC-V yet,
-  since no musllinux RISC-V platform image exists
+  (`armv7l`), PPC64LE (`ppc64le`), RISC-V (`riscv64`)
 - **macOS**: x86_64, ARM64
 
-!!! note "Windows ARM64 is build-only"
-    There's no ARM64 Windows GitHub Actions runner, so the `win_arm64`
-    wheel is cross-compiled but never executed in CI (its tests are
-    skipped for that target specifically). It's expected to work -- the
-    C code has no architecture-specific paths -- but hasn't been run
-    against the test suite the way every other platform's wheel has.
+:::{note} Windows ARM64 is build-only
+There is no ARM64 Windows GitHub Actions runner, so `win_arm64` wheels are
+cross-compiled without running tests in CI. The C code has no
+architecture-specific paths, but that target is not test-verified in CI.
+:::
 
-!!! note "ARMv6 and BSD are source-install-only"
-    ARMv6 (no `manylinux`/`musllinux` platform tag exists for it) and
-    BSD variants such as FreeBSD/OpenBSD (no CI runners or wheel platform
-    tag ecosystem) don't get a precompiled wheel. `pip install pybox3d`
-    on these platforms falls back to a source build automatically --
-    `libbox3d` is portable ANSI C11 with no platform-specific code, so
-    this works without any extra steps, just a C compiler and CMake (see
-    "Requirements" above).
+:::{note} Python 3.8 and 3.9 are end-of-life
+Python 3.8 and 3.9 are past upstream end-of-life. `pybox3d` still supports
+them, though new projects should use a current Python version. There is no
+Windows ARM64 wheel for Python 3.8 (it starts at 3.9), and the Python 3.8
+`musllinux` and macOS ARM64 wheels are build-only (NumPy 1.24 has no
+`musllinux` wheels, and the Python 3.8 macOS installer is x86_64-only).
+:::
 
-Installing from a wheel needs no C toolchain:
+:::{note} ARMv6 and BSD are source-install-only
+ARMv6 and BSD variants (FreeBSD, OpenBSD) have no prebuilt wheels. Running
+`pip install pybox3d` there builds `libbox3d` (portable ANSI C11) and the C
+extension from source using a C compiler and CMake.
+:::
+
+Installing from a wheel requires no C toolchain:
 
 ```sh
 pip install pybox3d
@@ -48,21 +50,22 @@ pip install pybox3d
 uv add pybox3d
 ```
 
-!!! note "PyPI availability"
-    The wheels are built and published for every GitHub release via
-    [`cibuildwheel`](https://cibuildwheel.pypa.io/) (see
-    `../../.github/workflows/publish.yml`).
+:::{note} PyPI availability
+Wheels are built and published on each GitHub release via
+[`cibuildwheel`](https://cibuildwheel.pypa.io/) (see
+`.github/workflows/publish.yml`).
+:::
 
 ## From source
 
-If no wheel matches your platform/Python combination (or you're
-installing an unreleased version), `pip`/`uv` compile the `libbox3d` C
-library and the `pybox3d._pybox3d` C extension for you at install time.
+When no wheel matches your platform or Python version, or when installing an
+unreleased revision, `pip` and `uv` compile `libbox3d` and `pybox3d._pybox3d`
+during installation.
 
 ### From GitHub
 
 ```sh
-pip install git+https://github.com/algaves/pybox3d.git # straight from GitHub
+pip install git+https://github.com/algaves/pybox3d.git
 ```
 
 ### From a local checkout
@@ -71,14 +74,11 @@ pip install git+https://github.com/algaves/pybox3d.git # straight from GitHub
 pip install .
 ```
 
-Both build `libbox3d` and the `pybox3d._pybox3d` C extension from source
-as part of the install — there's nothing else to run afterwards.
-
-## Installing with uv
+### With uv
 
 ```sh
 uv add "pybox3d @ git+https://github.com/algaves/pybox3d.git"
 ```
 
-See [Quickstart](quickstart.md) for the next steps, or dive straight into
-the [Tutorials](../tutorials/index.md).
+Next, read [Quickstart](quickstart.md) or go straight to the
+[Tutorials](../tutorials/index.md).

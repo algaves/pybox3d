@@ -1,30 +1,51 @@
 [project]
 name = "pybox3d"
-version = "2026b0"
+version = "2026c0"
 description = "Python bindings (CPython C-API) for libbox3d, a 3D box geometry + rigid-body physics library"
 readme = "README.md"
 authors = [
     { name = "Algaves" },
     { name = "Diego-Sealtiel Valderrama Garcia", email = "sealtielfreak@yandex.com" },
 ]
-requires-python = ">=3.10"
+requires-python = ">=3.8"
 dependencies = ["numpy>=1.24"]
-license = "0BSD"
+license = "Zlib"
 license-files = ["LICENSE.md"]
-keywords = ["physics", "3d", "collision", "rigid-body", "box", "cpython-c-api"]
+keywords = [
+    "physics",
+    "physics-engine",
+    "3d",
+    "rigid-body",
+    "collision-detection",
+    "simulation",
+    "joints",
+    "c11",
+    "cpython-c-api",
+    "numpy",
+]
 classifiers = [
     "Development Status :: 4 - Beta",
     "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "Operating System :: MacOS",
+    "Operating System :: Microsoft :: Windows",
+    "Operating System :: POSIX",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: C",
     "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.8",
+    "Programming Language :: Python :: 3.9",
     "Programming Language :: Python :: 3.10",
     "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
     "Programming Language :: Python :: 3.13",
     "Programming Language :: Python :: 3.14",
-    "Programming Language :: C",
+    "Programming Language :: Python :: 3.15",
+    "Programming Language :: Python :: Implementation :: CPython",
     "Topic :: Games/Entertainment :: Simulation",
     "Topic :: Scientific/Engineering :: Physics",
-    "Operating System :: OS Independent",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+    "Typing :: Typed",
 ]
 
 [project.urls]
@@ -43,10 +64,12 @@ wheel.packages = ["src/pybox3d"]
 wheel.exclude = ["pybox3d/_ext/*.c", "pybox3d/_ext/*.h"]
 cmake.source-dir = "."
 cmake.build-type = "Release"
-sdist.exclude = ["docs", "tests", "examples", ".github", "mkdocs.yml", "uv.lock"]
+sdist.exclude = ["docs", "tests", "examples", ".github", "uv.lock"]
 
 [tool.cibuildwheel]
-build = "cp310-* cp311-* cp312-* cp313-* cp314-*"
+# cp38 is not listed: cibuildwheel 4.x cannot build it, so the publish workflow
+# selects it with CIBW_BUILD on cibuildwheel 3.4.1.
+build = "cp39-* cp310-* cp311-* cp312-* cp313-* cp314-* cp315-*"
 skip = "cp31?t-*"
 test-requires = "pytest>=8"
 test-command = "pytest {project}/tests"
@@ -64,23 +87,27 @@ dev = [
     "mypy>=1.10",
 ]
 docs = [
-    "mkdocs>=1.6.1",
-    "mkdocs-material>=9.7.7",
-    "pymdown-extensions>=11.0.2",
+    "sphinx>=7.4",
+    "sphinx-rtd-theme>=3.0",
+    "myst-parser>=3.0",
+    "sphinx-autobuild>=2024.10",
 ]
+
+[tool.uv.dependency-groups]
+# Modern Sphinx/MyST releases require Python 3.10+.
+docs = { requires-python = ">=3.10" }
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 
 [tool.ruff]
 line-length = 100
-target-version = "py310"
+target-version = "py38"
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "UP", "B"]
 
 [tool.mypy]
-python_version = "3.10"
 strict = true
 files = ["src/pybox3d", "tests", "examples"]
 
@@ -90,9 +117,8 @@ ignore_missing_imports = true
 
 [[tool.mypy.overrides]]
 module = ["numpy", "numpy.*"]
-# NumPy >= 2.5 (installed on Python >= 3.12) ships stubs using PEP 695
-# `type` statements, which mypy cannot parse at python_version = "3.10".
-# NumPy's typing is not part of this project's public API, so don't analyze it.
+# NumPy's stubs vary widely across the supported range (1.24 to 2.5+), and newer
+# ones use syntax that not every mypy/Python combination can parse. NumPy's typing is not part of this project's public API, so don't analyze it.
 follow_imports = "skip"
 follow_imports_for_stubs = true
 

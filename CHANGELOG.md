@@ -5,9 +5,27 @@ keep both in sync when either changes.
 
 All notable changes to `pybox3d` are documented here. Loosely follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
-See [TODO.md](TODO.md) for what's still missing.
+See [docs/roadmap.md](docs/roadmap.md) and
+[GitHub Issues](https://github.com/algaves/pybox3d/issues) for planned work.
 
 ## [Unreleased]
+
+## [2026c0] - 2026-12-20
+
+### Added
+
+- Python 3.8, 3.9 and 3.15 are now supported, extending the supported
+  range from 3.10-3.14 to 3.8-3.15.
+- Precompiled wheels for CPython 3.8 (`cp38`) are built with a separate,
+  older `cibuildwheel` release. There is no `cp38` Windows ARM64 wheel;
+  ARM64 Windows wheels start at Python 3.9.
+- CI test and build matrices extended to cover 3.8 through 3.15.
+
+### Changed
+
+- mypy now checks the running interpreter's version.
+- Docs tooling (MkDocs and its plugins) now requires Python 3.10+. This
+  affects only building the documentation, not using `pybox3d`.
 
 ## [2026b0] - 2026-09-19
 

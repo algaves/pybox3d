@@ -87,8 +87,15 @@ _deps/
 *-prefix/
 CMakeUserPresets.json
 
-### MkDocs ###
-site/
+### Sphinx ###
+docs/_build/
 
 ### JetBrains IDEs ###
 .idea/
+
+### AI assistants ###
+CLAUDE.md
+.claude/
+AGENTS.md
+.agents/
+.graphifyignore

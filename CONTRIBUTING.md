@@ -15,7 +15,7 @@ uv run pytest -v                   # run the test suite
 uv run ruff check .                # lint
 uv run ruff format .               # format
 uv run mypy                        # type-check
-uv run mkdocs serve                # live-reloading docs preview at http://127.0.0.1:8000
+uv run sphinx-autobuild docs docs/_build/html       # live-reloading docs preview at http://127.0.0.1:8000
 ```
 
 After changing any C source under `libbox3d/` or `src/pybox3d/_ext/`,
@@ -37,18 +37,16 @@ pick up C-side changes on its own.
   `pyproject.toml` (see existing entries for the pattern).
 - **Keep the docs in sync.** This project treats documentation as part of
   the change, not a follow-up:
-  - Flip the relevant checkbox in **both** `TODO.md` and
-    `docs/roadmap.md` when a tracked item lands (they're kept identical
-    except for link style -- see the top of either file).
   - Add a `CHANGELOG.md` **and** `docs/changelog.md` entry (same content,
     `docs/changelog.md` uses relative Markdown links instead of bare
     backticks -- compare existing entries for the exact convention).
   - Update `docs/limitations.md` if the change closes a documented v1
     scope cut, or introduces a new one deliberately.
   - New public types/methods need a `docs/reference/classes/*.md` +
-    `docs/reference/functions/*.md` page pair and a `mkdocs.yml` nav
-    entry; run `uv run mkdocs build --strict` to catch broken links/nav
-    before opening the PR (then `rm -rf site`).
+    `docs/reference/functions/*.md` page pair and a `toctree` entry in
+    `docs/index.md`; run `uv run sphinx-build -W -b html docs docs/_build/html`
+    to catch broken links or missing pages before opening the PR (then
+    `rm -rf docs/_build`).
 - **Tests**: one behavior per test, following the existing style in
   `tests/` (e.g. `tests/test_joint_kinds.py`). Use the `approx` fixture
   from `tests/conftest.py` for float comparisons -- `libbox3d` uses
@@ -79,14 +77,22 @@ pick up C-side changes on its own.
   entry first; there's usually a reason (often documented in detail) for
   why it's scoped the way it is.
 
-## Reporting bugs / requesting features
+## Reporting bugs, requesting features, and planning
 
-Use the issue templates (bug report / feature request) when opening a new
-issue -- they ask for the details (repro steps, environment, proposed API)
-that make a report actionable. See [SECURITY.md](SECURITY.md) instead if
-you're reporting a security vulnerability.
+We use **GitHub Issues** and **GitHub Milestones** to track bugs, propose new
+features, and organize development toward upcoming releases:
+
+- **Bug reports & feature requests:** Use the Issue templates in
+  `.github/ISSUE_TEMPLATE/` when opening a new issue -- they ask for the
+  details (repro steps, environment, use case, proposed API) that make a
+  report or proposal actionable.
+- **New features & milestones:** Propose new features as issues before
+  implementing them, and associate issues and pull requests with the relevant
+  **Milestone** so work is grouped cleanly by release target.
+- **Security vulnerabilities:** See [SECURITY.md](SECURITY.md) instead of
+  opening a public issue.
 
 ## License
 
 By contributing, you agree your contribution is licensed under this
-project's [0BSD license](LICENSE.md).
+project's [zlib license](LICENSE.md).

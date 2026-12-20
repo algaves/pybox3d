@@ -90,7 +90,7 @@ These are deliberate scope cuts for a "basic" first version, not bugs:
   axis, but there's no `min_angle`/`max_angle` the way Prismatic/Wheel
   have `min_translation`/`max_translation` -- tracking a hinge's
   accumulated rotation angle needs swing-twist quaternion decomposition,
-  not implemented in v1. See `TODO.md`.
+  not implemented in v1. See [Roadmap](roadmap.md) and GitHub Issues.
 - **Motor Joint's linear and angular springs are fully decoupled**: each
   applies a pure linear-only or pure angular-only impulse (no torque arm
   coupling the two), deliberately mirroring how contact resolution keeps

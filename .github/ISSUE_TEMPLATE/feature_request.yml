@@ -1,0 +1,64 @@
+name: Feature Request
+description: Suggest a new feature, API addition, or improvement for pybox3d.
+title: "[FEATURE] "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        New features and improvements are tracked through GitHub Issues and organized into Milestones.
+        Before submitting, please check existing [issues](https://github.com/algaves/pybox3d/issues), [milestones](https://github.com/algaves/pybox3d/milestones), and [known limitations](https://algaves.github.io/pybox3d/limitations/).
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem / Use Case
+      description: Describe the problem you are trying to solve, or the use case this feature would address.
+    validations:
+      required: true
+
+  - type: textarea
+    id: solution
+    attributes:
+      label: Proposed Solution
+      description: A clear and concise description of the feature or behavior you would like to see.
+    validations:
+      required: true
+
+  - type: textarea
+    id: api
+    attributes:
+      label: Proposed API (if applicable)
+      description: Sketch the expected public Python API and usage.
+      render: python
+      placeholder: |
+        import pybox3d
+
+        # Example of the proposed usage
+    validations:
+      required: false
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Python API / Bindings
+        - libbox3d (C core)
+        - Build / Packaging / Wheels
+        - Documentation / Examples
+        - Other
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives Considered
+      description: Describe any alternative solutions or workarounds you have considered.
+
+  - type: textarea
+    id: context
+    attributes:
+      label: Additional Context
+      description: Add any other context (related issues, references, or impact on existing APIs/performance).
