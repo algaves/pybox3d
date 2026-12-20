@@ -27,36 +27,47 @@ jobs:
         run: uv run ruff check .
 
   typecheck:
-    name: typecheck (mypy)
+    name: typecheck (mypy), Python ${{ matrix.python }}
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.8", "3.14"]
 
     steps:
       - uses: actions/checkout@v4
 
       - uses: astral-sh/setup-uv@v5
         with:
-          python-version: "3.12"
+          python-version: ${{ matrix.python }}
 
       - name: Install dependencies
         run: uv sync --group dev
 
       - name: Run mypy
-        run: uv run mypy
+        run: uv run mypy --python-version ${{ matrix.python }}
 
   strict-build:
-    name: strict build (-Werror)
+    name: strict build (-Werror), Python ${{ matrix.python }}
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.8", "3.15"]
 
     steps:
       - uses: actions/checkout@v4
 
       - uses: astral-sh/setup-uv@v5
         with:
-          python-version: "3.12"
+          python-version: ${{ matrix.python }}
           enable-cache: false   # this job builds with cmake, never runs uv sync
 
+      # Without an explicit interpreter, CMake would pick the runner's own Python.
       - name: Configure
-        run: cmake -S . -B build -DBOX3D_WERROR=ON
+        run: |
+          uv python install ${{ matrix.python }}
+          cmake -S . -B build -DBOX3D_WERROR=ON -DPython_EXECUTABLE="$(uv python find ${{ matrix.python }})"
 
       - name: Build
         run: cmake --build build --parallel

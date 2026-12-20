@@ -92,3 +92,10 @@ site/
 
 ### JetBrains IDEs ###
 .idea/
+
+### AI assistants ###
+CLAUDE.md
+.claude/
+AGENTS.md
+.agents/
+.graphifyignore

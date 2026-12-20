@@ -1,7 +1,8 @@
 # Roadmap
 
-Mirrors [`TODO.md`](https://github.com/algaves/pybox3d/blob/main/TODO.md)
-at the repo root -- keep both in sync when either changes.
+New features and ongoing development are tracked via
+[GitHub Issues](https://github.com/algaves/pybox3d/issues) and
+[Milestones](https://github.com/algaves/pybox3d/milestones).
 
 Missing elements for the `pybox3d` / `libbox3d` bindings, tracked against
 the topics a mature 3D physics library's docs cover:

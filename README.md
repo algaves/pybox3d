@@ -3,7 +3,7 @@
 A 3D rigid-body physics library with a NumPy-native binding, via the pure CPython C API.
 
 ![GitHub Last Commit](https://img.shields.io/github/last-commit/algaves/pybox3d.svg?style=flat-square)
-![Python - Version](https://img.shields.io/badge/python-%3E%3D3.10-brightgreen?style=flat-square)
+![Python - Version](https://img.shields.io/badge/python-%3E%3D3.8-brightgreen?style=flat-square)
 ![PyPI - Version](https://img.shields.io/pypi/v/pybox3d?style=flat-square)
 ![Python - Implementation](https://img.shields.io/pypi/implementation/pybox3d?style=flat-square)
 ![PyPI - Wheel](https://img.shields.io/pypi/wheel/pybox3d?style=flat-square)
@@ -29,11 +29,11 @@ pip install .                                              # from a local checko
 pip install git+https://github.com/algaves/pybox3d.git     # straight from GitHub
 ```
 
-Prebuilt wheels ship for Python 3.10-3.14 on:
+Prebuilt wheels ship for Python 3.8-3.15 on:
 
-- **Windows**: x86_64, ARM64
+- **Windows**: x86_64, ARM64 (ARM64 wheels start at Python 3.9)
 - **Linux** (manylinux): x86_64, ARM64, ARMv7, PPC64LE, RISC-V (rv64gc)
-- **Linux** (musllinux, e.g. Alpine): x86_64, ARM64, ARMv7, PPC64LE
+- **Linux** (musllinux, e.g. Alpine): x86_64, ARM64, ARMv7, PPC64LE, RISC-V
 - **macOS**: x86_64, ARM64
 
 ARMv6 and BSD (FreeBSD, OpenBSD, etc.) have no precompiled-wheel platform
@@ -99,7 +99,7 @@ uv run mypy              # type-check
 - [Documentation](https://algaves.github.io/pybox3d/) -- full API reference
 - [Examples](examples/) -- runnable demos
 - [Changelog](CHANGELOG.md)
-- [TODO](TODO.md) -- missing features, tracked against Box2D 3D
+- [Roadmap](docs/roadmap.md) & [Issues / Milestones](https://github.com/algaves/pybox3d/issues) -- planned features and active tracking
 - [Known v1 limitations](docs/limitations.md) -- documented scope cuts
 
 ## License

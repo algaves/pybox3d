@@ -1,4 +1,5 @@
 #include "py_errors.h"
+#include "py_compat.h"
 
 #include <math.h>
 

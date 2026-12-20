@@ -37,9 +37,6 @@ pick up C-side changes on its own.
   `pyproject.toml` (see existing entries for the pattern).
 - **Keep the docs in sync.** This project treats documentation as part of
   the change, not a follow-up:
-  - Flip the relevant checkbox in **both** `TODO.md` and
-    `docs/roadmap.md` when a tracked item lands (they're kept identical
-    except for link style -- see the top of either file).
   - Add a `CHANGELOG.md` **and** `docs/changelog.md` entry (same content,
     `docs/changelog.md` uses relative Markdown links instead of bare
     backticks -- compare existing entries for the exact convention).
@@ -79,12 +76,20 @@ pick up C-side changes on its own.
   entry first; there's usually a reason (often documented in detail) for
   why it's scoped the way it is.
 
-## Reporting bugs / requesting features
+## Reporting bugs, requesting features, and planning
 
-Use the issue templates (bug report / feature request) when opening a new
-issue -- they ask for the details (repro steps, environment, proposed API)
-that make a report actionable. See [SECURITY.md](SECURITY.md) instead if
-you're reporting a security vulnerability.
+We use **GitHub Issues** and **GitHub Milestones** to track bugs, propose new
+features, and organize development toward upcoming releases:
+
+- **Bug reports & feature requests:** Use the Issue templates in
+  `.github/ISSUE_TEMPLATE/` when opening a new issue -- they ask for the
+  details (repro steps, environment, use case, proposed API) that make a
+  report or proposal actionable.
+- **New features & milestones:** Propose new features as issues before
+  implementing them, and associate issues and pull requests with the relevant
+  **Milestone** so work is grouped cleanly by release target.
+- **Security vulnerabilities:** See [SECURITY.md](SECURITY.md) instead of
+  opening a public issue.
 
 ## License
 

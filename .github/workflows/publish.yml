@@ -56,8 +56,26 @@ jobs:
         with:
           platforms: all
 
-      - name: Build wheels
-        uses: pypa/cibuildwheel@v4.2.1
+      # cibuildwheel 4.x dropped Python 3.8, so it is built with 3.x. Both
+      # steps add their wheels to the same wheelhouse/ directory.
+      - name: Build wheels (Python 3.8)
+        uses: pypa/cibuildwheel@v3.4.1
+        env:
+          CIBW_ARCHS_LINUX: ${{ matrix.cibw-archs-linux }}
+          CIBW_ARCHS_WINDOWS: ${{ matrix.cibw-archs-windows }}
+          CIBW_BUILD: "cp38-*"
+          # Env overrides pyproject's test-skip, so repeat it here. Also skip
+          # what cannot be tested: numpy 1.24 (the last with cp38) has no
+          # musllinux wheels (a source build, too slow under QEMU), and the
+          # cp38 macOS ARM64 installer is x86_64-only.
+          CIBW_TEST_SKIP: >-
+            *-win_arm64
+            *-manylinux_armv7l *-manylinux_ppc64le *-manylinux_riscv64
+            *-musllinux_armv7l *-musllinux_ppc64le *-musllinux_riscv64
+            cp38-musllinux_* cp38-macosx_arm64
+
+      - name: Build wheels (Python 3.9+)
+        uses: pypa/cibuildwheel@v4.4.0
         env:
           CIBW_ARCHS_LINUX: ${{ matrix.cibw-archs-linux }}
           CIBW_ARCHS_WINDOWS: ${{ matrix.cibw-archs-windows }}

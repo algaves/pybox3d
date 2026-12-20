@@ -305,7 +305,8 @@ def test_many_separated_bodies_all_settle_independently(approx):
     for _ in range(300):
         world.step(1 / 60)
 
-    for x0, ball in zip(starts, balls, strict=True):
+    assert len(starts) == len(balls)
+    for x0, ball in zip(starts, balls):
         assert ball.position.x == approx(x0, abs=0.6)
         assert ball.position.y == approx(0.5, abs=0.1)
     # neighboring balls never touched (stayed near their 3-unit spacing,

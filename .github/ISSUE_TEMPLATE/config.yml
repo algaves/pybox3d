@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Security Vulnerability
+    url: https://github.com/algaves/pybox3d/security/advisories/new
+    about: Report memory-safety or security issues privately (do not open a public issue).
+  - name: Documentation
+    url: https://algaves.github.io/pybox3d/
+    about: Check the API reference, tutorials, and known v1 limitations before opening an issue.
