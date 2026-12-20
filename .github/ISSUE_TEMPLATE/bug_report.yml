@@ -1,0 +1,100 @@
+name: Bug Report
+description: Report an error, crash, or unexpected behavior in pybox3d or libbox3d.
+title: "[BUG] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting a bug!
+        > **Note:** If you are reporting a crash, out-of-bounds access, or other memory-safety vulnerability, please report it privately via the [Security tab](https://github.com/algaves/pybox3d/security) instead of opening a public issue (see `SECURITY.md`).
+
+  - type: textarea
+    id: description
+    attributes:
+      label: Bug Description
+      description: A clear and concise description of what the bug is.
+    validations:
+      required: true
+
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Minimal Reproducible Example
+      description: Minimal steps or a self-contained Python snippet (or C snippet for libbox3d) to reproduce the issue.
+      render: python
+      placeholder: |
+        import pybox3d
+
+        # Minimal snippet that reproduces the bug
+    validations:
+      required: true
+
+  - type: textarea
+    id: traceback
+    attributes:
+      label: Traceback / Error Logs
+      description: Paste any Python traceback, compiler error, or crash log (e.g., gdb/lldb backtrace).
+      render: text
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected Behavior
+      description: A clear and concise description of what you expected to happen.
+    validations:
+      required: true
+
+  - type: input
+    id: pybox3d_version
+    attributes:
+      label: pybox3d Version
+      description: Output of `python -c "import pybox3d; print(pybox3d.__version__)"`.
+      placeholder: "e.g. 2026c0"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: python_version
+    attributes:
+      label: Python Version
+      options:
+        - "3.8"
+        - "3.9"
+        - "3.10"
+        - "3.11"
+        - "3.12"
+        - "3.13"
+        - "3.14"
+        - "3.15"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: os
+    attributes:
+      label: Operating System
+      options:
+        - Linux
+        - Windows
+        - macOS
+        - Other
+    validations:
+      required: true
+
+  - type: dropdown
+    id: install_method
+    attributes:
+      label: Installation Method
+      options:
+        - Prebuilt wheel (pip / uv)
+        - Built from source
+        - Editable / development install
+    validations:
+      required: true
+
+  - type: textarea
+    id: context
+    attributes:
+      label: Additional Context
+      description: Add any other relevant details (CPU architecture, compiler/CMake version if built from source, etc.).
