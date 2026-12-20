@@ -15,7 +15,7 @@ uv run pytest -v                   # run the test suite
 uv run ruff check .                # lint
 uv run ruff format .               # format
 uv run mypy                        # type-check
-uv run mkdocs serve                # live-reloading docs preview at http://127.0.0.1:8000
+uv run sphinx-autobuild docs docs/_build/html       # live-reloading docs preview at http://127.0.0.1:8000
 ```
 
 After changing any C source under `libbox3d/` or `src/pybox3d/_ext/`,
@@ -43,9 +43,10 @@ pick up C-side changes on its own.
   - Update `docs/limitations.md` if the change closes a documented v1
     scope cut, or introduces a new one deliberately.
   - New public types/methods need a `docs/reference/classes/*.md` +
-    `docs/reference/functions/*.md` page pair and a `mkdocs.yml` nav
-    entry; run `uv run mkdocs build --strict` to catch broken links/nav
-    before opening the PR (then `rm -rf site`).
+    `docs/reference/functions/*.md` page pair and a `toctree` entry in
+    `docs/index.md`; run `uv run sphinx-build -W -b html docs docs/_build/html`
+    to catch broken links or missing pages before opening the PR (then
+    `rm -rf docs/_build`).
 - **Tests**: one behavior per test, following the existing style in
   `tests/` (e.g. `tests/test_joint_kinds.py`). Use the `approx` fixture
   from `tests/conftest.py` for float comparisons -- `libbox3d` uses

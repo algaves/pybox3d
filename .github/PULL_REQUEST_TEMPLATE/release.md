@@ -16,7 +16,7 @@
 - [ ] Linting passes: `uv run ruff check .`
 - [ ] Type checking passes: `uv run mypy`
 - [ ] Full test suite passes: `uv run pytest`
-- [ ] Docs build cleanly: `uv run mkdocs build --strict`
+- [ ] Docs build cleanly: `uv run sphinx-build -W -b html docs docs/_build/html`
 
 ## Post-Merge Steps
 - [ ] Merge this PR into `main`

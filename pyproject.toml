@@ -46,7 +46,7 @@ wheel.packages = ["src/pybox3d"]
 wheel.exclude = ["pybox3d/_ext/*.c", "pybox3d/_ext/*.h"]
 cmake.source-dir = "."
 cmake.build-type = "Release"
-sdist.exclude = ["docs", "tests", "examples", ".github", "mkdocs.yml", "uv.lock"]
+sdist.exclude = ["docs", "tests", "examples", ".github", "uv.lock"]
 
 [tool.cibuildwheel]
 # cp38 is not listed: cibuildwheel 4.x cannot build it, so the publish workflow
@@ -69,13 +69,14 @@ dev = [
     "mypy>=1.10",
 ]
 docs = [
-    "mkdocs>=1.6.1",
-    "mkdocs-material>=9.7.7",
-    "pymdown-extensions>=11.0.2",
+    "sphinx>=7.4",
+    "sphinx-rtd-theme>=3.0",
+    "myst-parser>=3.0",
+    "sphinx-autobuild>=2024.10",
 ]
 
 [tool.uv.dependency-groups]
-# mkdocs-material and friends do not resolve on 3.8/3.9.
+# Modern Sphinx/MyST releases require Python 3.10+.
 docs = { requires-python = ">=3.10" }
 
 [tool.pytest.ini_options]

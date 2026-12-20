@@ -8,7 +8,7 @@
 - [ ] Bug fix (non-breaking change which fixes an issue)
 - [ ] New feature (non-breaking change which adds functionality)
 - [ ] Refactoring / Performance improvement
-- [ ] Documentation update (docstrings, README, MkDocs)
+- [ ] Documentation update (docstrings, README, Sphinx)
 - [ ] C-extension build / packaging / CI improvement
 - [ ] Breaking change (fix or feature that would cause existing functionality to not work as expected)
 
@@ -18,9 +18,9 @@
 - [ ] Type checking passes: `uv run mypy`
 - [ ] Tests pass: `uv run pytest` (rebuilt with `uv sync --reinstall-package pybox3d` if C sources changed)
 - [ ] Warning-clean C build passes (if C sources changed): `cmake -S . -B /tmp/b3build -DBOX3D_WERROR=ON && cmake --build /tmp/b3build --parallel`
-- [ ] Docs build cleanly (if docs changed): `uv run mkdocs build --strict`
+- [ ] Docs build cleanly (if docs changed): `uv run sphinx-build -W -b html docs docs/_build/html`
 - [ ] `CHANGELOG.md` and `docs/changelog.md` updated in sync (if applicable)
-- [ ] Reference docs / `docs/limitations.md` / `mkdocs.yml` updated (if public API or scope changed)
+- [ ] Reference docs / `docs/limitations.md` / `docs/index.md` toctree updated (if public API or scope changed)
 
 ## Testing
 <!-- Describe the tests added or run to verify your changes: -->
