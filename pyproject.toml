@@ -7,7 +7,7 @@ authors = [
     { name = "Algaves" },
     { name = "Diego-Sealtiel Valderrama Garcia", email = "sealtielfreak@yandex.com" },
 ]
-requires-python = ">=3.10"
+requires-python = ">=3.8"
 dependencies = ["numpy>=1.24"]
 license = "0BSD"
 license-files = ["LICENSE.md"]
@@ -16,11 +16,14 @@ classifiers = [
     "Development Status :: 4 - Beta",
     "Intended Audience :: Developers",
     "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.8",
+    "Programming Language :: Python :: 3.9",
     "Programming Language :: Python :: 3.10",
     "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
     "Programming Language :: Python :: 3.13",
     "Programming Language :: Python :: 3.14",
+    "Programming Language :: Python :: 3.15",
     "Programming Language :: C",
     "Topic :: Games/Entertainment :: Simulation",
     "Topic :: Scientific/Engineering :: Physics",
@@ -46,7 +49,9 @@ cmake.build-type = "Release"
 sdist.exclude = ["docs", "tests", "examples", ".github", "mkdocs.yml", "uv.lock"]
 
 [tool.cibuildwheel]
-build = "cp310-* cp311-* cp312-* cp313-* cp314-*"
+# cp38 is not listed: cibuildwheel 4.x cannot build it, so the publish workflow
+# selects it with CIBW_BUILD on cibuildwheel 3.4.1.
+build = "cp39-* cp310-* cp311-* cp312-* cp313-* cp314-* cp315-*"
 skip = "cp31?t-*"
 test-requires = "pytest>=8"
 test-command = "pytest {project}/tests"
@@ -69,18 +74,21 @@ docs = [
     "pymdown-extensions>=11.0.2",
 ]
 
+[tool.uv.dependency-groups]
+# mkdocs-material and friends do not resolve on 3.8/3.9.
+docs = { requires-python = ">=3.10" }
+
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 
 [tool.ruff]
 line-length = 100
-target-version = "py310"
+target-version = "py38"
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "UP", "B"]
 
 [tool.mypy]
-python_version = "3.10"
 strict = true
 files = ["src/pybox3d", "tests", "examples"]
 
@@ -90,9 +98,8 @@ ignore_missing_imports = true
 
 [[tool.mypy.overrides]]
 module = ["numpy", "numpy.*"]
-# NumPy >= 2.5 (installed on Python >= 3.12) ships stubs using PEP 695
-# `type` statements, which mypy cannot parse at python_version = "3.10".
-# NumPy's typing is not part of this project's public API, so don't analyze it.
+# NumPy's stubs vary widely across the supported range (1.24 to 2.5+), and newer
+# ones use syntax that not every mypy/Python combination can parse. NumPy's typing is not part of this project's public API, so don't analyze it.
 follow_imports = "skip"
 follow_imports_for_stubs = true
 

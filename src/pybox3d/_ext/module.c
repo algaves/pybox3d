@@ -16,6 +16,7 @@
 #include "py_world.h"
 #include "py_worldsnapshot.h"
 #include "py_character.h"
+#include "py_compat.h"
 
 #define PYBOX3D_VERSION "2026b0"
 

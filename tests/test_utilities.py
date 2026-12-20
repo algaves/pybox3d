@@ -1,3 +1,5 @@
+from __future__ import annotations
+
 import pytest
 
 from pybox3d import Box3D, CharacterMover, RigidBody, Sphere, Vec3, World

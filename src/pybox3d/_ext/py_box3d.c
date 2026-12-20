@@ -2,6 +2,7 @@
 #include "py_vec3.h"
 #include "py_quat.h"
 #include "py_shape.h"
+#include "py_compat.h"
 
 #include <float.h>
 
