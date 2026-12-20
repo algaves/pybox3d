@@ -2,7 +2,7 @@
 
 ## Requirements
 
-- Python 3.10+
+- Python 3.8+
 - [`uv`](https://docs.astral.sh/uv/)
 - A C compiler and CMake (used by the `scikit-build-core` build backend)
 
