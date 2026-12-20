@@ -1,0 +1,743 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>World methods &mdash; pybox3d 2026c0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
+
+  
+    <link rel="shortcut icon" href="../../_static/favicon.svg"/>
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=7f8526e4"></script>
+      <script src="../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="WorldSnapshot methods" href="worldsnapshot.html" />
+    <link rel="prev" title="Joint properties" href="joint.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            pybox3d
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Getting started</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../getting-started/install.html">Installation</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../getting-started/install.html#requirements">Requirements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../getting-started/install.html#prebuilt-wheels">Prebuilt wheels</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../getting-started/install.html#from-source">From source</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../getting-started/install.html#from-github">From GitHub</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../getting-started/install.html#from-a-local-checkout">From a local checkout</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../getting-started/install.html#with-uv">With uv</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../getting-started/quickstart.html">Quickstart</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../getting-started/quickstart.html#requirements">Requirements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../getting-started/quickstart.html#first-simulation">First simulation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../getting-started/quickstart.html#working-with-numpy">Working with NumPy</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../getting-started/quickstart.html#documentation">Documentation</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../getting-started/numpy-interop.html">NumPy interop</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../getting-started/numpy-interop.html#passing-arrays-in">Passing arrays in</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../getting-started/numpy-interop.html#zero-copy-reads">Zero-copy reads</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../getting-started/numpy-interop.html#copying-out">Copying out</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../getting-started/numpy-interop.html#building-from-an-array">Building from an array</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../getting-started/numpy-interop.html#precision">Precision</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../getting-started/documentation.html">Working on the documentation</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../getting-started/documentation.html#keeping-the-api-reference-in-sync">Keeping the API reference in sync</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Tutorials</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../tutorials/index.html">Tutorials</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../tutorials/falling-box.html">Dropping a box</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../tutorials/falling-box.html#create-the-world">1. Create the world</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../tutorials/falling-box.html#add-a-static-ground">2. Add a static ground</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../tutorials/falling-box.html#add-a-dynamic-box">3. Add a dynamic box</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../tutorials/falling-box.html#step-the-simulation">4. Step the simulation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../tutorials/falling-box.html#read-the-result">5. Read the result</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../tutorials/falling-box.html#key-ideas">Key ideas</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../tutorials/pendulum.html">A swinging pendulum</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../tutorials/pendulum.html#set-up-the-anchor-and-bob">1. Set up the anchor and bob</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../tutorials/pendulum.html#join-them">2. Join them</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../tutorials/pendulum.html#let-it-swing">3. Let it swing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../tutorials/pendulum.html#key-ideas">Key ideas</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../tutorials/joint-chain.html">A joint chain</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../tutorials/joint-chain.html#build-the-bodies">1. Build the bodies</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../tutorials/joint-chain.html#simulate">2. Simulate</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../tutorials/joint-chain.html#a-real-v1-limitation">3. A real v1 limitation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../tutorials/joint-chain.html#key-ideas">Key ideas</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../tutorials/dumbbell.html">A drifting dumbbell</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../tutorials/dumbbell.html#two-free-bodies-no-anchor">1. Two free bodies, no anchor</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../tutorials/dumbbell.html#give-them-opposite-velocities">2. Give them opposite velocities</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../tutorials/dumbbell.html#simulate-and-check">3. Simulate and check</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../tutorials/dumbbell.html#what-this-demonstrates">What this demonstrates</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../tutorials/dumbbell.html#key-ideas">Key ideas</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../tutorials/joint-types.html">A simple robot arm</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../tutorials/joint-types.html#build-the-four-bodies">1. Build the four bodies</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../tutorials/joint-types.html#the-shoulder-spherical">2. The shoulder: Spherical</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../tutorials/joint-types.html#the-elbow-revolute-with-a-motor">3. The elbow: Revolute, with a motor</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../tutorials/joint-types.html#the-hand-weld">4. The hand: Weld</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../tutorials/joint-types.html#step-and-check">5. Step and check</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../tutorials/joint-types.html#key-ideas">Key ideas</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../tutorials/character-mover.html">A CharacterMover</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../tutorials/character-mover.html#build-the-world-and-the-mover">1. Build the world and the mover</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../tutorials/character-mover.html#fall-and-land">2. Fall and land</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../tutorials/character-mover.html#walk-into-a-wall-and-slide">3. Walk into a wall and slide</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../tutorials/character-mover.html#check-is-grounded">4. Check <code class="docutils literal notranslate"><span class="pre">is_grounded</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../tutorials/character-mover.html#key-ideas">Key ideas</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../tutorials/debug-draw.html">Debug Draw</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../tutorials/debug-draw.html#a-body-s-wireframe-rigidbody-debug-lines">1. A body’s wireframe: <code class="docutils literal notranslate"><span class="pre">RigidBody.debug_lines()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../tutorials/debug-draw.html#what-s-touching-world-debug-contacts">2. What’s touching: <code class="docutils literal notranslate"><span class="pre">World.debug_contacts()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../tutorials/debug-draw.html#where-the-joints-are-world-debug-joint-anchors">3. Where the joints are: <code class="docutils literal notranslate"><span class="pre">World.debug_joint_anchors()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../tutorials/debug-draw.html#key-ideas">Key ideas</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Examples</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../examples/index.html">Examples</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../examples/falling-box.html">Falling box</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../examples/pendulum.html">Pendulum joint</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../examples/joint-chain.html">Joint chain</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../examples/dumbbell.html">Dumbbell</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../examples/joint-types.html">Joint types</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../examples/character-mover.html">Character mover</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../examples/debug-draw.html">Debug draw</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Reference</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../modules/pybox3d.html">Module: <code class="docutils literal notranslate"><span class="pre">pybox3d</span></code></a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../modules/pybox3d.html#module-attributes">Module attributes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../modules/pybox3d.html#constants">Constants</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../modules/pybox3d.html#type-aliases">Type aliases</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../modules/pybox3d.html#exceptions">Exceptions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../modules/pybox3d.html#all"><code class="docutils literal notranslate"><span class="pre">__all__</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../modules/pybox3d.html#classes">Classes</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../classes/vec3.html">Vec3</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../classes/vec3.html#attributes">Attributes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../classes/vec3.html#numpy-interop">NumPy interop</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../classes/vec3.html#example">Example</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../classes/vec3.html#methods">Methods</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../classes/quat.html">Quat</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../classes/quat.html#attributes">Attributes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../classes/quat.html#numpy-interop">NumPy interop</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../classes/quat.html#example">Example</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../classes/quat.html#methods">Methods</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../classes/box3d.html">Box3D</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../classes/box3d.html#attributes">Attributes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../classes/box3d.html#example">Example</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../classes/box3d.html#methods">Methods</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../classes/sphere.html">Sphere</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../classes/sphere.html#attributes">Attributes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../classes/sphere.html#example">Example</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../classes/sphere.html#methods">Methods</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../classes/capsule.html">Capsule</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../classes/capsule.html#attributes">Attributes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../classes/capsule.html#example">Example</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../classes/capsule.html#methods">Methods</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../classes/convexhull.html">ConvexHull</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../classes/convexhull.html#attributes">Attributes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../classes/convexhull.html#example">Example</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../classes/convexhull.html#methods">Methods</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../classes/compound.html">Compound</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../classes/compound.html#attributes">Attributes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../classes/compound.html#children-entries"><code class="docutils literal notranslate"><span class="pre">children</span></code> entries</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../classes/compound.html#example">Example</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../classes/compound.html#methods">Methods</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../classes/trianglemesh.html">TriangleMesh</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../classes/trianglemesh.html#attributes">Attributes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../classes/trianglemesh.html#example">Example</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../classes/trianglemesh.html#methods">Methods</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../classes/heightfield.html">HeightField</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../classes/heightfield.html#attributes">Attributes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../classes/heightfield.html#example">Example</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../classes/heightfield.html#methods">Methods</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../classes/rigidbody.html">RigidBody</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../classes/rigidbody.html#attributes">Attributes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../classes/rigidbody.html#other-shape-kinds">Other shape kinds</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../classes/rigidbody.html#world-backed-handles">World-backed handles</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../classes/rigidbody.html#example">Example</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../classes/rigidbody.html#methods">Methods</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../classes/distancejoint.html">DistanceJoint</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../classes/distancejoint.html#attributes">Attributes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../classes/distancejoint.html#properties">Properties</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../classes/distancejoint.html#modes">Modes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../classes/distancejoint.html#example">Example</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../classes/distancejoint.html#v1-scope-cut">v1 scope cut</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../classes/joint.html">Joint</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../classes/joint.html#kinds">Kinds</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../classes/joint.html#example">Example</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../classes/joint.html#v1-scope-cut">v1 scope cut</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../classes/world.html">World</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../classes/world.html#attributes">Attributes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../classes/world.html#sleeping">Sleeping</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../classes/world.html#example">Example</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../classes/world.html#methods">Methods</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../classes/worldsnapshot.html">WorldSnapshot</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../classes/worldsnapshot.html#simple-state-recording-replay">Simple state recording / replay</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../classes/worldsnapshot.html#notes">Notes</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../classes/charactermover.html">CharacterMover</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../classes/charactermover.html#attributes">Attributes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../classes/charactermover.html#properties">Properties</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../classes/charactermover.html#move"><code class="docutils literal notranslate"><span class="pre">move()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../classes/charactermover.html#example">Example</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../classes/charactermover.html#v1-scope-cut">v1 scope cut</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../classes/contactinfo.html">ContactInfo</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../classes/contactinfo.html#attributes">Attributes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../classes/contactinfo.html#example">Example</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../classes/contactinfo.html#known-limitations">Known limitations</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../classes/rayhit.html">RayHit</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../classes/rayhit.html#attributes">Attributes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../classes/rayhit.html#example">Example</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../classes/rayhit.html#tuple-behaviour">Tuple behaviour</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="vec3.html">Vec3 methods</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="vec3.html#instance-methods">Instance methods</a></li>
+<li class="toctree-l2"><a class="reference internal" href="vec3.html#class-methods">Class methods</a></li>
+<li class="toctree-l2"><a class="reference internal" href="vec3.html#notes">Notes</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="quat.html">Quat methods</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="quat.html#class-methods">Class methods</a></li>
+<li class="toctree-l2"><a class="reference internal" href="quat.html#instance-methods">Instance methods</a></li>
+<li class="toctree-l2"><a class="reference internal" href="quat.html#notes">Notes</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="box3d.html">Box3D methods</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="box3d.html#instance-methods">Instance methods</a></li>
+<li class="toctree-l2"><a class="reference internal" href="box3d.html#overlaps-return-value"><code class="docutils literal notranslate"><span class="pre">overlaps</span></code> return value</a></li>
+<li class="toctree-l2"><a class="reference internal" href="box3d.html#raycast-return-value"><code class="docutils literal notranslate"><span class="pre">raycast</span></code> return value</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="sphere.html">Sphere methods</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="sphere.html#instance-methods">Instance methods</a></li>
+<li class="toctree-l2"><a class="reference internal" href="sphere.html#overlaps-return-value"><code class="docutils literal notranslate"><span class="pre">overlaps</span></code> return value</a></li>
+<li class="toctree-l2"><a class="reference internal" href="sphere.html#raycast-return-value"><code class="docutils literal notranslate"><span class="pre">raycast</span></code> return value</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="capsule.html">Capsule methods</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="capsule.html#instance-methods">Instance methods</a></li>
+<li class="toctree-l2"><a class="reference internal" href="capsule.html#overlaps-return-value"><code class="docutils literal notranslate"><span class="pre">overlaps</span></code> return value</a></li>
+<li class="toctree-l2"><a class="reference internal" href="capsule.html#raycast-return-value"><code class="docutils literal notranslate"><span class="pre">raycast</span></code> return value</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="convexhull.html">ConvexHull methods</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="convexhull.html#instance-methods">Instance methods</a></li>
+<li class="toctree-l2"><a class="reference internal" href="convexhull.html#contains-point"><code class="docutils literal notranslate"><span class="pre">contains_point</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="convexhull.html#overlaps-return-value"><code class="docutils literal notranslate"><span class="pre">overlaps</span></code> return value</a></li>
+<li class="toctree-l2"><a class="reference internal" href="convexhull.html#raycast-return-value"><code class="docutils literal notranslate"><span class="pre">raycast</span></code> return value</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="compound.html">Compound methods</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="compound.html#instance-methods">Instance methods</a></li>
+<li class="toctree-l2"><a class="reference internal" href="compound.html#example">Example</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="trianglemesh.html">TriangleMesh methods</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="trianglemesh.html#instance-methods">Instance methods</a></li>
+<li class="toctree-l2"><a class="reference internal" href="trianglemesh.html#overlaps-return-value"><code class="docutils literal notranslate"><span class="pre">overlaps</span></code> return value</a></li>
+<li class="toctree-l2"><a class="reference internal" href="trianglemesh.html#raycast-return-value"><code class="docutils literal notranslate"><span class="pre">raycast</span></code> return value</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="heightfield.html">HeightField methods</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="heightfield.html#instance-methods">Instance methods</a></li>
+<li class="toctree-l2"><a class="reference internal" href="heightfield.html#overlaps-return-value"><code class="docutils literal notranslate"><span class="pre">overlaps</span></code> return value</a></li>
+<li class="toctree-l2"><a class="reference internal" href="heightfield.html#raycast-return-value"><code class="docutils literal notranslate"><span class="pre">raycast</span></code> return value</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="rigidbody.html">RigidBody methods</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="rigidbody.html#class-methods">Class methods</a></li>
+<li class="toctree-l2"><a class="reference internal" href="rigidbody.html#instance-methods">Instance methods</a></li>
+<li class="toctree-l2"><a class="reference internal" href="rigidbody.html#apply-force-and-apply-impulse"><code class="docutils literal notranslate"><span class="pre">apply_force</span></code> and <code class="docutils literal notranslate"><span class="pre">apply_impulse</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="rigidbody.html#accumulator-behaviour">Accumulator behaviour</a></li>
+<li class="toctree-l2"><a class="reference internal" href="rigidbody.html#waking-a-sleeping-body">Waking a sleeping body</a></li>
+<li class="toctree-l2"><a class="reference internal" href="rigidbody.html#debug-lines"><code class="docutils literal notranslate"><span class="pre">debug_lines</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="distancejoint.html">DistanceJoint properties</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="distancejoint.html#properties">Properties</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="joint.html">Joint properties</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="joint.html#properties">Properties</a></li>
+</ul>
+</li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">World methods</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#body-management">Body management</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#joint-management">Joint management</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#queries">Queries</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#state-recording-replay">State recording / replay</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#debug-draw">Debug Draw</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#simulation">Simulation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#error-cases">Error cases</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#add-joint"><code class="docutils literal notranslate"><span class="pre">add_joint</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#the-other-add-joint-methods">The other <code class="docutils literal notranslate"><span class="pre">add_*_joint</span></code> methods</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#step"><code class="docutils literal notranslate"><span class="pre">step</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#on-remove-body-remove-joint">On <code class="docutils literal notranslate"><span class="pre">remove_body</span></code> / <code class="docutils literal notranslate"><span class="pre">remove_joint</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="worldsnapshot.html">WorldSnapshot methods</a></li>
+<li class="toctree-l1"><a class="reference internal" href="charactermover.html">CharacterMover methods</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="charactermover.html#methods">Methods</a></li>
+<li class="toctree-l2"><a class="reference internal" href="charactermover.html#error-cases">Error cases</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Project</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../limitations.html">Known v1 limitations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../roadmap.html">Roadmap</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../roadmap.html#shapes">Shapes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../roadmap.html#joints">Joints</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../roadmap.html#world-simulation">World / Simulation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../roadmap.html#body">Body</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../roadmap.html#collision">Collision</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../roadmap.html#utilities">Utilities</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../changelog.html">Changelog</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../changelog.html#unreleased">[Unreleased]</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../changelog.html#c0-2026-12-20">[2026c0] - 2026-12-20</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../changelog.html#added">Added</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../changelog.html#changed">Changed</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../changelog.html#b0-2026-09-19">[2026b0] - 2026-09-19</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../changelog.html#id1">Added</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../changelog.html#id2">Changed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../changelog.html#fixed">Fixed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../changelog.html#documented">Documented</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../changelog.html#initial-implementation">Initial implementation</a></li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">pybox3d</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">World methods</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../_sources/reference/functions/world.md.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="world-methods">
+<h1>World methods<a class="headerlink" href="#world-methods" title="Link to this heading"></a></h1>
+<p>See the <a class="reference internal" href="../classes/world.html"><span class="std std-doc">World class</span></a> for attributes, the
+constructor, and the example.</p>
+<section id="body-management">
+<h2>Body management<a class="headerlink" href="#body-management" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Method</p></th>
+<th class="head"><p>Signature</p></th>
+<th class="head"><p>Returns</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">add_body</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">add_body(body:</span> <span class="pre">RigidBody)</span> <span class="pre">-&gt;</span> <span class="pre">RigidBody</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">RigidBody</span></code></p></td>
+<td><p>Deep-copies <code class="docutils literal notranslate"><span class="pre">body</span></code> in; returns a new world-backed handle.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">get_body</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">get_body(index:</span> <span class="pre">int)</span> <span class="pre">-&gt;</span> <span class="pre">RigidBody</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">RigidBody</span></code></p></td>
+<td><p>A fresh world-backed handle for the body currently at <code class="docutils literal notranslate"><span class="pre">index</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">remove_body</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">remove_body(index:</span> <span class="pre">int)</span> <span class="pre">-&gt;</span> <span class="pre">None</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">None</span></code></p></td>
+<td><p>Swap-remove a body by index; also drops any joint that referenced it.</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="joint-management">
+<h2>Joint management<a class="headerlink" href="#joint-management" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Method</p></th>
+<th class="head"><p>Signature</p></th>
+<th class="head"><p>Returns</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">add_joint</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">add_joint(body_a:</span> <span class="pre">RigidBody,</span> <span class="pre">body_b:</span> <span class="pre">RigidBody,</span> <span class="pre">rest_length:</span> <span class="pre">float</span> <span class="pre">|</span> <span class="pre">None</span> <span class="pre">=</span> <span class="pre">None,</span> <span class="pre">anchor_a:</span> <span class="pre">VecLike</span> <span class="pre">=</span> <span class="pre">(0,0,0),</span> <span class="pre">anchor_b:</span> <span class="pre">VecLike</span> <span class="pre">=</span> <span class="pre">(0,0,0),</span> <span class="pre">min_length:</span> <span class="pre">float</span> <span class="pre">|</span> <span class="pre">None</span> <span class="pre">=</span> <span class="pre">None,</span> <span class="pre">max_length:</span> <span class="pre">float</span> <span class="pre">|</span> <span class="pre">None</span> <span class="pre">=</span> <span class="pre">None,</span> <span class="pre">stiffness:</span> <span class="pre">float</span> <span class="pre">=</span> <span class="pre">0.0,</span> <span class="pre">damping:</span> <span class="pre">float</span> <span class="pre">=</span> <span class="pre">0.0)</span> <span class="pre">-&gt;</span> <span class="pre">DistanceJoint</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">DistanceJoint</span></code></p></td>
+<td><p>Connects two bodies with a distance constraint.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">add_spherical_joint</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">add_spherical_joint(body_a,</span> <span class="pre">body_b,</span> <span class="pre">anchor_a=(0,0,0),</span> <span class="pre">anchor_b=(0,0,0))</span> <span class="pre">-&gt;</span> <span class="pre">Joint</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Joint</span></code></p></td>
+<td><p>Ball-and-socket point constraint, rotation free.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">add_revolute_joint</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">add_revolute_joint(body_a,</span> <span class="pre">body_b,</span> <span class="pre">axis,</span> <span class="pre">anchor_a=(0,0,0),</span> <span class="pre">anchor_b=(0,0,0),</span> <span class="pre">enable_motor=False,</span> <span class="pre">motor_speed=0.0,</span> <span class="pre">max_motor_effort=0.0)</span> <span class="pre">-&gt;</span> <span class="pre">Joint</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Joint</span></code></p></td>
+<td><p>A hinge around <code class="docutils literal notranslate"><span class="pre">axis</span></code> (body-A-local), optionally motorized.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">add_prismatic_joint</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">add_prismatic_joint(body_a,</span> <span class="pre">body_b,</span> <span class="pre">axis,</span> <span class="pre">anchor_a=(0,0,0),</span> <span class="pre">anchor_b=(0,0,0),</span> <span class="pre">min_translation=None,</span> <span class="pre">max_translation=None,</span> <span class="pre">enable_motor=False,</span> <span class="pre">motor_speed=0.0,</span> <span class="pre">max_motor_effort=0.0)</span> <span class="pre">-&gt;</span> <span class="pre">Joint</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Joint</span></code></p></td>
+<td><p>A slider along <code class="docutils literal notranslate"><span class="pre">axis</span></code> (body-A-local), optionally limited/motorized.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">add_weld_joint</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">add_weld_joint(body_a,</span> <span class="pre">body_b,</span> <span class="pre">anchor_a=(0,0,0),</span> <span class="pre">anchor_b=(0,0,0))</span> <span class="pre">-&gt;</span> <span class="pre">Joint</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Joint</span></code></p></td>
+<td><p>Full 6-DOF rigid lock.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">add_motor_joint</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">add_motor_joint(body_a,</span> <span class="pre">body_b,</span> <span class="pre">linear_offset=(0,0,0),</span> <span class="pre">angular_offset=(0,0,0,1),</span> <span class="pre">linear_stiffness=0.0,</span> <span class="pre">linear_damping=0.0,</span> <span class="pre">angular_stiffness=0.0,</span> <span class="pre">angular_damping=0.0)</span> <span class="pre">-&gt;</span> <span class="pre">Joint</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Joint</span></code></p></td>
+<td><p>Soft spring-driven pose target, not a hard constraint.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">add_wheel_joint</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">add_wheel_joint(body_a,</span> <span class="pre">body_b,</span> <span class="pre">suspension_axis,</span> <span class="pre">axle_axis,</span> <span class="pre">anchor_a=(0,0,0),</span> <span class="pre">anchor_b=(0,0,0),</span> <span class="pre">min_translation=None,</span> <span class="pre">max_translation=None,</span> <span class="pre">suspension_stiffness=0.0,</span> <span class="pre">suspension_damping=0.0)</span> <span class="pre">-&gt;</span> <span class="pre">Joint</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Joint</span></code></p></td>
+<td><p>Suspension-axis slide + free spin around a separate axle axis.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">add_filter_joint</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">add_filter_joint(body_a,</span> <span class="pre">body_b)</span> <span class="pre">-&gt;</span> <span class="pre">Joint</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Joint</span></code></p></td>
+<td><p>Not a constraint: disables collision between the pair.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">add_parallel_joint</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">add_parallel_joint(body_a,</span> <span class="pre">body_b)</span> <span class="pre">-&gt;</span> <span class="pre">Joint</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Joint</span></code></p></td>
+<td><p>Angular-only Weld: orientation locked, translation free.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">get_joint</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">get_joint(index:</span> <span class="pre">int)</span> <span class="pre">-&gt;</span> <span class="pre">DistanceJoint</span> <span class="pre">|</span> <span class="pre">Joint</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">DistanceJoint</span> <span class="pre">|</span> <span class="pre">Joint</span></code></p></td>
+<td><p>A fresh world-backed handle for the joint currently at <code class="docutils literal notranslate"><span class="pre">index</span></code> (the type depends on its kind).</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">remove_joint</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">remove_joint(index:</span> <span class="pre">int)</span> <span class="pre">-&gt;</span> <span class="pre">None</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">None</span></code></p></td>
+<td><p>Swap-remove a joint by index.</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="queries">
+<h2>Queries<a class="headerlink" href="#queries" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Method</p></th>
+<th class="head"><p>Signature</p></th>
+<th class="head"><p>Returns</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">query_aabb</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">query_aabb(min:</span> <span class="pre">VecLike,</span> <span class="pre">max:</span> <span class="pre">VecLike)</span> <span class="pre">-&gt;</span> <span class="pre">list[RigidBody]</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">list[RigidBody]</span></code></p></td>
+<td><p>Every body whose AABB overlaps the given box.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">raycast_all</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">raycast_all(origin:</span> <span class="pre">VecLike,</span> <span class="pre">direction:</span> <span class="pre">VecLike,</span> <span class="pre">max_distance:</span> <span class="pre">float</span> <span class="pre">=</span> <span class="pre">inf)</span> <span class="pre">-&gt;</span> <span class="pre">list[tuple[RigidBody,</span> <span class="pre">RayHit]]</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">list[tuple[RigidBody,</span> <span class="pre">RayHit]]</span></code></p></td>
+<td><p>Every body the ray hits, unsorted.</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="state-recording-replay">
+<h2>State recording / replay<a class="headerlink" href="#state-recording-replay" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Method</p></th>
+<th class="head"><p>Signature</p></th>
+<th class="head"><p>Returns</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">snapshot</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">snapshot()</span> <span class="pre">-&gt;</span> <span class="pre">WorldSnapshot</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">WorldSnapshot</span></code></p></td>
+<td><p>Records every body’s current transform/velocity.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">restore</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">restore(snapshot:</span> <span class="pre">WorldSnapshot)</span> <span class="pre">-&gt;</span> <span class="pre">None</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">None</span></code></p></td>
+<td><p>Resets every body named in <code class="docutils literal notranslate"><span class="pre">snapshot</span></code> to its recorded state and wakes it.</p></td>
+</tr>
+</tbody>
+</table>
+<p>See <a class="reference internal" href="../classes/worldsnapshot.html"><span class="std std-doc">WorldSnapshot</span></a> for the full semantics.</p>
+</section>
+<section id="debug-draw">
+<h2>Debug Draw<a class="headerlink" href="#debug-draw" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Method</p></th>
+<th class="head"><p>Signature</p></th>
+<th class="head"><p>Returns</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">debug_contacts</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">debug_contacts()</span> <span class="pre">-&gt;</span> <span class="pre">list[tuple[Vec3,</span> <span class="pre">Vec3]]</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">list[tuple[Vec3,</span> <span class="pre">Vec3]]</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">(point,</span> <span class="pre">normal)</span></code> for every currently-overlapping body pair, from a fresh scan – not filtered by Filter joints.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">debug_joint_anchors</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">debug_joint_anchors()</span> <span class="pre">-&gt;</span> <span class="pre">list[tuple[Vec3,</span> <span class="pre">Vec3]]</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">list[tuple[Vec3,</span> <span class="pre">Vec3]]</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">(anchor_a,</span> <span class="pre">anchor_b)</span></code> in world space for every joint, in <code class="docutils literal notranslate"><span class="pre">get_joint</span></code> index order.</p></td>
+</tr>
+</tbody>
+</table>
+<p>Pure data, no rendering – see
+<a class="reference internal" href="rigidbody.html"><span class="std std-doc">RigidBody.debug_lines()</span></a> for the equivalent per-body
+wireframe query, and <a class="reference internal" href="../../limitations.html"><span class="std std-doc">Known limitations</span></a> for both.</p>
+</section>
+<section id="simulation">
+<h2>Simulation<a class="headerlink" href="#simulation" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Method</p></th>
+<th class="head"><p>Signature</p></th>
+<th class="head"><p>Returns</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">step</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">step(dt:</span> <span class="pre">float)</span> <span class="pre">-&gt;</span> <span class="pre">None</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">None</span></code></p></td>
+<td><p>Advance the simulation by <code class="docutils literal notranslate"><span class="pre">dt</span></code> seconds.</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="error-cases">
+<h2>Error cases<a class="headerlink" href="#error-cases" title="Link to this heading"></a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">add_body</span></code>/every <code class="docutils literal notranslate"><span class="pre">add_*_joint</span></code> can raise <code class="docutils literal notranslate"><span class="pre">MemoryError</span></code> (a <code class="docutils literal notranslate"><span class="pre">Box3DError</span></code>)
+if the world’s backing storage can’t be grown (extremely rare – storage
+is a growable heap array, not a fixed-capacity one; <code class="docutils literal notranslate"><span class="pre">initial_capacity</span></code> is
+only a starting hint). Every <code class="docutils literal notranslate"><span class="pre">add_*_joint</span></code> raises <code class="docutils literal notranslate"><span class="pre">TypeError</span></code>/<code class="docutils literal notranslate"><span class="pre">ValueError</span></code>
+if <code class="docutils literal notranslate"><span class="pre">body_a</span></code>/<code class="docutils literal notranslate"><span class="pre">body_b</span></code> aren’t <code class="docutils literal notranslate"><span class="pre">RigidBody</span></code> instances already belonging to
+this same <code class="docutils literal notranslate"><span class="pre">World</span></code> as world-backed handles, or if a numeric argument is
+given an invalid value (e.g. <code class="docutils literal notranslate"><span class="pre">max_length</span></code>/<code class="docutils literal notranslate"><span class="pre">max_translation</span></code> below its
+<code class="docutils literal notranslate"><span class="pre">min_*</span></code> counterpart, or a negative stiffness/damping/motor-effort).</p>
+</section>
+<section id="add-joint">
+<h2><code class="docutils literal notranslate"><span class="pre">add_joint</span></code><a class="headerlink" href="#add-joint" title="Link to this heading"></a></h2>
+<p>Connects two bodies already in the world. <code class="docutils literal notranslate"><span class="pre">rest_length</span></code> defaults to the
+current distance between the two anchor points (<code class="docutils literal notranslate"><span class="pre">anchor_a</span></code>/<code class="docutils literal notranslate"><span class="pre">anchor_b</span></code>,
+each a body-local offset defaulting to that body’s center) if omitted:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">joint</span> <span class="o">=</span> <span class="n">world</span><span class="o">.</span><span class="n">add_joint</span><span class="p">(</span><span class="n">anchor</span><span class="p">,</span> <span class="n">bob</span><span class="p">)</span>                   <span class="c1"># uses current distance</span>
+<span class="n">joint</span> <span class="o">=</span> <span class="n">world</span><span class="o">.</span><span class="n">add_joint</span><span class="p">(</span><span class="n">anchor</span><span class="p">,</span> <span class="n">bob</span><span class="p">,</span> <span class="n">rest_length</span><span class="o">=</span><span class="mf">2.0</span><span class="p">)</span>   <span class="c1"># explicit rest_length</span>
+
+<span class="c1"># anchored off-center, not at the bodies' centers</span>
+<span class="n">joint</span> <span class="o">=</span> <span class="n">world</span><span class="o">.</span><span class="n">add_joint</span><span class="p">(</span><span class="n">anchor</span><span class="p">,</span> <span class="n">bob</span><span class="p">,</span> <span class="n">anchor_b</span><span class="o">=</span><span class="n">Vec3</span><span class="p">(</span><span class="mf">0.5</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">))</span>
+
+<span class="c1"># a spring instead of a rigid rod</span>
+<span class="n">joint</span> <span class="o">=</span> <span class="n">world</span><span class="o">.</span><span class="n">add_joint</span><span class="p">(</span><span class="n">anchor</span><span class="p">,</span> <span class="n">bob</span><span class="p">,</span> <span class="n">rest_length</span><span class="o">=</span><span class="mf">2.0</span><span class="p">,</span> <span class="n">stiffness</span><span class="o">=</span><span class="mf">30.0</span><span class="p">,</span> <span class="n">damping</span><span class="o">=</span><span class="mf">5.0</span><span class="p">)</span>
+
+<span class="c1"># a rope with slack, hard-capped at both ends</span>
+<span class="n">joint</span> <span class="o">=</span> <span class="n">world</span><span class="o">.</span><span class="n">add_joint</span><span class="p">(</span><span class="n">anchor</span><span class="p">,</span> <span class="n">bob</span><span class="p">,</span> <span class="n">min_length</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span> <span class="n">max_length</span><span class="o">=</span><span class="mf">3.0</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>See <a class="reference internal" href="../classes/distancejoint.html"><span class="std std-doc">DistanceJoint</span></a> for the full anchor/
+limits/spring semantics.</p>
+</section>
+<section id="the-other-add-joint-methods">
+<h2>The other <code class="docutils literal notranslate"><span class="pre">add_*_joint</span></code> methods<a class="headerlink" href="#the-other-add-joint-methods" title="Link to this heading"></a></h2>
+<p>Each connects two bodies already in the world with a different kind of
+constraint – see <a class="reference internal" href="../classes/joint.html"><span class="std std-doc">Joint</span></a> for the full semantics of
+each:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">world</span><span class="o">.</span><span class="n">add_spherical_joint</span><span class="p">(</span><span class="n">anchor</span><span class="p">,</span> <span class="n">bob</span><span class="p">,</span> <span class="n">anchor_b</span><span class="o">=</span><span class="n">Vec3</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">))</span>
+<span class="n">world</span><span class="o">.</span><span class="n">add_revolute_joint</span><span class="p">(</span><span class="n">hinge</span><span class="p">,</span> <span class="n">door</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="n">Vec3</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="n">anchor_b</span><span class="o">=</span><span class="n">Vec3</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">))</span>
+<span class="n">world</span><span class="o">.</span><span class="n">add_prismatic_joint</span><span class="p">(</span><span class="n">rail</span><span class="p">,</span> <span class="n">cart</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="n">Vec3</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="n">min_translation</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">max_translation</span><span class="o">=</span><span class="mf">2.0</span><span class="p">)</span>
+<span class="n">world</span><span class="o">.</span><span class="n">add_weld_joint</span><span class="p">(</span><span class="n">anchor</span><span class="p">,</span> <span class="n">plate</span><span class="p">,</span> <span class="n">anchor_b</span><span class="o">=</span><span class="n">Vec3</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">,</span> <span class="mi">0</span><span class="p">))</span>
+<span class="n">world</span><span class="o">.</span><span class="n">add_motor_joint</span><span class="p">(</span><span class="n">anchor</span><span class="p">,</span> <span class="n">drone</span><span class="p">,</span> <span class="n">linear_offset</span><span class="o">=</span><span class="n">Vec3</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="n">linear_stiffness</span><span class="o">=</span><span class="mf">10.0</span><span class="p">)</span>
+<span class="n">world</span><span class="o">.</span><span class="n">add_wheel_joint</span><span class="p">(</span><span class="n">chassis</span><span class="p">,</span> <span class="n">wheel</span><span class="p">,</span> <span class="n">suspension_axis</span><span class="o">=</span><span class="n">Vec3</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="n">axle_axis</span><span class="o">=</span><span class="n">Vec3</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">))</span>
+<span class="n">world</span><span class="o">.</span><span class="n">add_filter_joint</span><span class="p">(</span><span class="n">left_leg</span><span class="p">,</span> <span class="n">right_leg</span><span class="p">)</span>  <span class="c1"># let a ragdoll's limbs overlap</span>
+<span class="n">world</span><span class="o">.</span><span class="n">add_parallel_joint</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="step">
+<h2><code class="docutils literal notranslate"><span class="pre">step</span></code><a class="headerlink" href="#step" title="Link to this heading"></a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">World.step</span></code> does the following each tick:</p>
+<ol class="arabic simple">
+<li><p>Integrate velocities and positions (semi-implicit Euler) for every
+dynamic body.</p></li>
+<li><p>Solve every joint: <code class="docutils literal notranslate"><span class="pre">solver_iterations</span></code> Gauss-Seidel positional-
+correction passes (translation constraints only – see
+<a class="reference internal" href="../../limitations.html"><span class="std std-doc">Known limitations</span></a> for why rotation locks are
+velocity-only), then <code class="docutils literal notranslate"><span class="pre">solver_iterations</span></code> velocity passes (sequential
+impulse, applied at each joint’s world-space anchors – see
+<a class="reference internal" href="../classes/distancejoint.html"><span class="std std-doc">DistanceJoint</span></a>/
+<a class="reference internal" href="../classes/joint.html"><span class="std std-doc">Joint</span></a>).</p></li>
+<li><p>Detect overlapping body pairs: a sort-and-sweep broad phase (bodies’
+AABBs sorted and swept along X) narrows the O(n²) body-pair space down
+to candidates whose AABBs actually overlap, then each candidate goes
+through exact narrow phase (exact SAT for box-vs-box, generic GJK/EPA
+for every other shape pair, per-triangle GJK/EPA for
+<code class="docutils literal notranslate"><span class="pre">TriangleMesh</span></code>/<code class="docutils literal notranslate"><span class="pre">HeightField</span></code>) – skipping any pair connected by a
+Filter joint, or where both bodies are static/asleep, entirely.</p></li>
+<li><p>Resolve each detected contact: one positional-correction pass, then
+<code class="docutils literal notranslate"><span class="pre">solver_iterations</span></code> velocity passes (full 6-DOF friction, linear-only
+restitution – see <a class="reference internal" href="../../limitations.html"><span class="std std-doc">Known limitations</span></a>), using
+each pair’s own <code class="docutils literal notranslate"><span class="pre">RigidBody.restitution</span></code>/<code class="docutils literal notranslate"><span class="pre">.friction</span></code> combined via
+standard mixing rules (max, geometric mean).</p></li>
+<li><p>Update <code class="docutils literal notranslate"><span class="pre">contacts_began</span></code>/<code class="docutils literal notranslate"><span class="pre">contacts_ended</span></code> (this step’s contact-pair set
+diffed against last step’s) and each dynamic body’s sleep timer (see
+<a class="reference internal" href="../../limitations.html"><span class="std std-doc">Known limitations</span></a> for both).</p></li>
+</ol>
+<p><code class="docutils literal notranslate"><span class="pre">dt</span></code> is passed in seconds, so a typical 60 Hz game loop uses
+<code class="docutils literal notranslate"><span class="pre">world.step(1</span> <span class="pre">/</span> <span class="pre">60)</span></code>. <code class="docutils literal notranslate"><span class="pre">solver_iterations</span></code> (default 4, settable via the
+constructor or the attribute) controls how many passes steps 2 and 4 run
+– see <a class="reference internal" href="../../limitations.html"><span class="std std-doc">Known limitations</span></a> for what it does and
+doesn’t fix.</p>
+</section>
+<section id="on-remove-body-remove-joint">
+<h2>On <code class="docutils literal notranslate"><span class="pre">remove_body</span></code> / <code class="docutils literal notranslate"><span class="pre">remove_joint</span></code><a class="headerlink" href="#on-remove-body-remove-joint" title="Link to this heading"></a></h2>
+<p>Both swap-remove: the last item in storage moves into the freed slot. A
+<em>raw index</em> obtained before the removal may now point at a different
+body/joint, but a <strong>handle</strong> (whatever <code class="docutils literal notranslate"><span class="pre">add_body</span></code>/<code class="docutils literal notranslate"><span class="pre">get_body</span></code>/any
+<code class="docutils literal notranslate"><span class="pre">add_*_joint</span></code>/<code class="docutils literal notranslate"><span class="pre">get_joint</span></code> returned) tracks a stable, generation-checked
+id internally and keeps resolving to the <em>same</em> entity regardless –
+accessing it after its own entity was removed raises <code class="docutils literal notranslate"><span class="pre">ValueError</span></code> instead
+of silently reading the wrong one. <code class="docutils literal notranslate"><span class="pre">remove_body</span></code> also removes (and
+invalidates the handles of) every joint that referenced the removed body,
+regardless of its kind.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="joint.html" class="btn btn-neutral float-left" title="Joint properties" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="worldsnapshot.html" class="btn btn-neutral float-right" title="WorldSnapshot methods" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Algaves.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

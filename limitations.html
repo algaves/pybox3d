@@ -1,0 +1,648 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Known v1 limitations &mdash; pybox3d 2026c0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+
+  
+    <link rel="shortcut icon" href="_static/favicon.svg"/>
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=7f8526e4"></script>
+      <script src="_static/doctools.js?v=9bcbadda"></script>
+      <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Roadmap" href="roadmap.html" />
+    <link rel="prev" title="CharacterMover methods" href="reference/functions/charactermover.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            pybox3d
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Getting started</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="getting-started/install.html">Installation</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="getting-started/install.html#requirements">Requirements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="getting-started/install.html#prebuilt-wheels">Prebuilt wheels</a></li>
+<li class="toctree-l2"><a class="reference internal" href="getting-started/install.html#from-source">From source</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="getting-started/install.html#from-github">From GitHub</a></li>
+<li class="toctree-l3"><a class="reference internal" href="getting-started/install.html#from-a-local-checkout">From a local checkout</a></li>
+<li class="toctree-l3"><a class="reference internal" href="getting-started/install.html#with-uv">With uv</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="getting-started/quickstart.html">Quickstart</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="getting-started/quickstart.html#requirements">Requirements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="getting-started/quickstart.html#first-simulation">First simulation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="getting-started/quickstart.html#working-with-numpy">Working with NumPy</a></li>
+<li class="toctree-l2"><a class="reference internal" href="getting-started/quickstart.html#documentation">Documentation</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="getting-started/numpy-interop.html">NumPy interop</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="getting-started/numpy-interop.html#passing-arrays-in">Passing arrays in</a></li>
+<li class="toctree-l2"><a class="reference internal" href="getting-started/numpy-interop.html#zero-copy-reads">Zero-copy reads</a></li>
+<li class="toctree-l2"><a class="reference internal" href="getting-started/numpy-interop.html#copying-out">Copying out</a></li>
+<li class="toctree-l2"><a class="reference internal" href="getting-started/numpy-interop.html#building-from-an-array">Building from an array</a></li>
+<li class="toctree-l2"><a class="reference internal" href="getting-started/numpy-interop.html#precision">Precision</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="getting-started/documentation.html">Working on the documentation</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="getting-started/documentation.html#keeping-the-api-reference-in-sync">Keeping the API reference in sync</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Tutorials</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="tutorials/index.html">Tutorials</a></li>
+<li class="toctree-l1"><a class="reference internal" href="tutorials/falling-box.html">Dropping a box</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="tutorials/falling-box.html#create-the-world">1. Create the world</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tutorials/falling-box.html#add-a-static-ground">2. Add a static ground</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tutorials/falling-box.html#add-a-dynamic-box">3. Add a dynamic box</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tutorials/falling-box.html#step-the-simulation">4. Step the simulation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tutorials/falling-box.html#read-the-result">5. Read the result</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tutorials/falling-box.html#key-ideas">Key ideas</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="tutorials/pendulum.html">A swinging pendulum</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="tutorials/pendulum.html#set-up-the-anchor-and-bob">1. Set up the anchor and bob</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tutorials/pendulum.html#join-them">2. Join them</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tutorials/pendulum.html#let-it-swing">3. Let it swing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tutorials/pendulum.html#key-ideas">Key ideas</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="tutorials/joint-chain.html">A joint chain</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="tutorials/joint-chain.html#build-the-bodies">1. Build the bodies</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tutorials/joint-chain.html#simulate">2. Simulate</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tutorials/joint-chain.html#a-real-v1-limitation">3. A real v1 limitation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tutorials/joint-chain.html#key-ideas">Key ideas</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="tutorials/dumbbell.html">A drifting dumbbell</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="tutorials/dumbbell.html#two-free-bodies-no-anchor">1. Two free bodies, no anchor</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tutorials/dumbbell.html#give-them-opposite-velocities">2. Give them opposite velocities</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tutorials/dumbbell.html#simulate-and-check">3. Simulate and check</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tutorials/dumbbell.html#what-this-demonstrates">What this demonstrates</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tutorials/dumbbell.html#key-ideas">Key ideas</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="tutorials/joint-types.html">A simple robot arm</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="tutorials/joint-types.html#build-the-four-bodies">1. Build the four bodies</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tutorials/joint-types.html#the-shoulder-spherical">2. The shoulder: Spherical</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tutorials/joint-types.html#the-elbow-revolute-with-a-motor">3. The elbow: Revolute, with a motor</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tutorials/joint-types.html#the-hand-weld">4. The hand: Weld</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tutorials/joint-types.html#step-and-check">5. Step and check</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tutorials/joint-types.html#key-ideas">Key ideas</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="tutorials/character-mover.html">A CharacterMover</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="tutorials/character-mover.html#build-the-world-and-the-mover">1. Build the world and the mover</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tutorials/character-mover.html#fall-and-land">2. Fall and land</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tutorials/character-mover.html#walk-into-a-wall-and-slide">3. Walk into a wall and slide</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tutorials/character-mover.html#check-is-grounded">4. Check <code class="docutils literal notranslate"><span class="pre">is_grounded</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="tutorials/character-mover.html#key-ideas">Key ideas</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="tutorials/debug-draw.html">Debug Draw</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="tutorials/debug-draw.html#a-body-s-wireframe-rigidbody-debug-lines">1. A body’s wireframe: <code class="docutils literal notranslate"><span class="pre">RigidBody.debug_lines()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="tutorials/debug-draw.html#what-s-touching-world-debug-contacts">2. What’s touching: <code class="docutils literal notranslate"><span class="pre">World.debug_contacts()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="tutorials/debug-draw.html#where-the-joints-are-world-debug-joint-anchors">3. Where the joints are: <code class="docutils literal notranslate"><span class="pre">World.debug_joint_anchors()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="tutorials/debug-draw.html#key-ideas">Key ideas</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Examples</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="examples/index.html">Examples</a></li>
+<li class="toctree-l1"><a class="reference internal" href="examples/falling-box.html">Falling box</a></li>
+<li class="toctree-l1"><a class="reference internal" href="examples/pendulum.html">Pendulum joint</a></li>
+<li class="toctree-l1"><a class="reference internal" href="examples/joint-chain.html">Joint chain</a></li>
+<li class="toctree-l1"><a class="reference internal" href="examples/dumbbell.html">Dumbbell</a></li>
+<li class="toctree-l1"><a class="reference internal" href="examples/joint-types.html">Joint types</a></li>
+<li class="toctree-l1"><a class="reference internal" href="examples/character-mover.html">Character mover</a></li>
+<li class="toctree-l1"><a class="reference internal" href="examples/debug-draw.html">Debug draw</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Reference</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="reference/modules/pybox3d.html">Module: <code class="docutils literal notranslate"><span class="pre">pybox3d</span></code></a><ul>
+<li class="toctree-l2"><a class="reference internal" href="reference/modules/pybox3d.html#module-attributes">Module attributes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="reference/modules/pybox3d.html#constants">Constants</a></li>
+<li class="toctree-l2"><a class="reference internal" href="reference/modules/pybox3d.html#type-aliases">Type aliases</a></li>
+<li class="toctree-l2"><a class="reference internal" href="reference/modules/pybox3d.html#exceptions">Exceptions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="reference/modules/pybox3d.html#all"><code class="docutils literal notranslate"><span class="pre">__all__</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="reference/modules/pybox3d.html#classes">Classes</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="reference/classes/vec3.html">Vec3</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="reference/classes/vec3.html#attributes">Attributes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="reference/classes/vec3.html#numpy-interop">NumPy interop</a></li>
+<li class="toctree-l2"><a class="reference internal" href="reference/classes/vec3.html#example">Example</a></li>
+<li class="toctree-l2"><a class="reference internal" href="reference/classes/vec3.html#methods">Methods</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="reference/classes/quat.html">Quat</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="reference/classes/quat.html#attributes">Attributes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="reference/classes/quat.html#numpy-interop">NumPy interop</a></li>
+<li class="toctree-l2"><a class="reference internal" href="reference/classes/quat.html#example">Example</a></li>
+<li class="toctree-l2"><a class="reference internal" href="reference/classes/quat.html#methods">Methods</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="reference/classes/box3d.html">Box3D</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="reference/classes/box3d.html#attributes">Attributes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="reference/classes/box3d.html#example">Example</a></li>
+<li class="toctree-l2"><a class="reference internal" href="reference/classes/box3d.html#methods">Methods</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="reference/classes/sphere.html">Sphere</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="reference/classes/sphere.html#attributes">Attributes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="reference/classes/sphere.html#example">Example</a></li>
+<li class="toctree-l2"><a class="reference internal" href="reference/classes/sphere.html#methods">Methods</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="reference/classes/capsule.html">Capsule</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="reference/classes/capsule.html#attributes">Attributes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="reference/classes/capsule.html#example">Example</a></li>
+<li class="toctree-l2"><a class="reference internal" href="reference/classes/capsule.html#methods">Methods</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="reference/classes/convexhull.html">ConvexHull</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="reference/classes/convexhull.html#attributes">Attributes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="reference/classes/convexhull.html#example">Example</a></li>
+<li class="toctree-l2"><a class="reference internal" href="reference/classes/convexhull.html#methods">Methods</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="reference/classes/compound.html">Compound</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="reference/classes/compound.html#attributes">Attributes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="reference/classes/compound.html#children-entries"><code class="docutils literal notranslate"><span class="pre">children</span></code> entries</a></li>
+<li class="toctree-l2"><a class="reference internal" href="reference/classes/compound.html#example">Example</a></li>
+<li class="toctree-l2"><a class="reference internal" href="reference/classes/compound.html#methods">Methods</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="reference/classes/trianglemesh.html">TriangleMesh</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="reference/classes/trianglemesh.html#attributes">Attributes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="reference/classes/trianglemesh.html#example">Example</a></li>
+<li class="toctree-l2"><a class="reference internal" href="reference/classes/trianglemesh.html#methods">Methods</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="reference/classes/heightfield.html">HeightField</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="reference/classes/heightfield.html#attributes">Attributes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="reference/classes/heightfield.html#example">Example</a></li>
+<li class="toctree-l2"><a class="reference internal" href="reference/classes/heightfield.html#methods">Methods</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="reference/classes/rigidbody.html">RigidBody</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="reference/classes/rigidbody.html#attributes">Attributes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="reference/classes/rigidbody.html#other-shape-kinds">Other shape kinds</a></li>
+<li class="toctree-l2"><a class="reference internal" href="reference/classes/rigidbody.html#world-backed-handles">World-backed handles</a></li>
+<li class="toctree-l2"><a class="reference internal" href="reference/classes/rigidbody.html#example">Example</a></li>
+<li class="toctree-l2"><a class="reference internal" href="reference/classes/rigidbody.html#methods">Methods</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="reference/classes/distancejoint.html">DistanceJoint</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="reference/classes/distancejoint.html#attributes">Attributes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="reference/classes/distancejoint.html#properties">Properties</a></li>
+<li class="toctree-l2"><a class="reference internal" href="reference/classes/distancejoint.html#modes">Modes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="reference/classes/distancejoint.html#example">Example</a></li>
+<li class="toctree-l2"><a class="reference internal" href="reference/classes/distancejoint.html#v1-scope-cut">v1 scope cut</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="reference/classes/joint.html">Joint</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="reference/classes/joint.html#kinds">Kinds</a></li>
+<li class="toctree-l2"><a class="reference internal" href="reference/classes/joint.html#example">Example</a></li>
+<li class="toctree-l2"><a class="reference internal" href="reference/classes/joint.html#v1-scope-cut">v1 scope cut</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="reference/classes/world.html">World</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="reference/classes/world.html#attributes">Attributes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="reference/classes/world.html#sleeping">Sleeping</a></li>
+<li class="toctree-l2"><a class="reference internal" href="reference/classes/world.html#example">Example</a></li>
+<li class="toctree-l2"><a class="reference internal" href="reference/classes/world.html#methods">Methods</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="reference/classes/worldsnapshot.html">WorldSnapshot</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="reference/classes/worldsnapshot.html#simple-state-recording-replay">Simple state recording / replay</a></li>
+<li class="toctree-l2"><a class="reference internal" href="reference/classes/worldsnapshot.html#notes">Notes</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="reference/classes/charactermover.html">CharacterMover</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="reference/classes/charactermover.html#attributes">Attributes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="reference/classes/charactermover.html#properties">Properties</a></li>
+<li class="toctree-l2"><a class="reference internal" href="reference/classes/charactermover.html#move"><code class="docutils literal notranslate"><span class="pre">move()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="reference/classes/charactermover.html#example">Example</a></li>
+<li class="toctree-l2"><a class="reference internal" href="reference/classes/charactermover.html#v1-scope-cut">v1 scope cut</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="reference/classes/contactinfo.html">ContactInfo</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="reference/classes/contactinfo.html#attributes">Attributes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="reference/classes/contactinfo.html#example">Example</a></li>
+<li class="toctree-l2"><a class="reference internal" href="reference/classes/contactinfo.html#known-limitations">Known limitations</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="reference/classes/rayhit.html">RayHit</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="reference/classes/rayhit.html#attributes">Attributes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="reference/classes/rayhit.html#example">Example</a></li>
+<li class="toctree-l2"><a class="reference internal" href="reference/classes/rayhit.html#tuple-behaviour">Tuple behaviour</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="reference/functions/vec3.html">Vec3 methods</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="reference/functions/vec3.html#instance-methods">Instance methods</a></li>
+<li class="toctree-l2"><a class="reference internal" href="reference/functions/vec3.html#class-methods">Class methods</a></li>
+<li class="toctree-l2"><a class="reference internal" href="reference/functions/vec3.html#notes">Notes</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="reference/functions/quat.html">Quat methods</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="reference/functions/quat.html#class-methods">Class methods</a></li>
+<li class="toctree-l2"><a class="reference internal" href="reference/functions/quat.html#instance-methods">Instance methods</a></li>
+<li class="toctree-l2"><a class="reference internal" href="reference/functions/quat.html#notes">Notes</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="reference/functions/box3d.html">Box3D methods</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="reference/functions/box3d.html#instance-methods">Instance methods</a></li>
+<li class="toctree-l2"><a class="reference internal" href="reference/functions/box3d.html#overlaps-return-value"><code class="docutils literal notranslate"><span class="pre">overlaps</span></code> return value</a></li>
+<li class="toctree-l2"><a class="reference internal" href="reference/functions/box3d.html#raycast-return-value"><code class="docutils literal notranslate"><span class="pre">raycast</span></code> return value</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="reference/functions/sphere.html">Sphere methods</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="reference/functions/sphere.html#instance-methods">Instance methods</a></li>
+<li class="toctree-l2"><a class="reference internal" href="reference/functions/sphere.html#overlaps-return-value"><code class="docutils literal notranslate"><span class="pre">overlaps</span></code> return value</a></li>
+<li class="toctree-l2"><a class="reference internal" href="reference/functions/sphere.html#raycast-return-value"><code class="docutils literal notranslate"><span class="pre">raycast</span></code> return value</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="reference/functions/capsule.html">Capsule methods</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="reference/functions/capsule.html#instance-methods">Instance methods</a></li>
+<li class="toctree-l2"><a class="reference internal" href="reference/functions/capsule.html#overlaps-return-value"><code class="docutils literal notranslate"><span class="pre">overlaps</span></code> return value</a></li>
+<li class="toctree-l2"><a class="reference internal" href="reference/functions/capsule.html#raycast-return-value"><code class="docutils literal notranslate"><span class="pre">raycast</span></code> return value</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="reference/functions/convexhull.html">ConvexHull methods</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="reference/functions/convexhull.html#instance-methods">Instance methods</a></li>
+<li class="toctree-l2"><a class="reference internal" href="reference/functions/convexhull.html#contains-point"><code class="docutils literal notranslate"><span class="pre">contains_point</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="reference/functions/convexhull.html#overlaps-return-value"><code class="docutils literal notranslate"><span class="pre">overlaps</span></code> return value</a></li>
+<li class="toctree-l2"><a class="reference internal" href="reference/functions/convexhull.html#raycast-return-value"><code class="docutils literal notranslate"><span class="pre">raycast</span></code> return value</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="reference/functions/compound.html">Compound methods</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="reference/functions/compound.html#instance-methods">Instance methods</a></li>
+<li class="toctree-l2"><a class="reference internal" href="reference/functions/compound.html#example">Example</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="reference/functions/trianglemesh.html">TriangleMesh methods</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="reference/functions/trianglemesh.html#instance-methods">Instance methods</a></li>
+<li class="toctree-l2"><a class="reference internal" href="reference/functions/trianglemesh.html#overlaps-return-value"><code class="docutils literal notranslate"><span class="pre">overlaps</span></code> return value</a></li>
+<li class="toctree-l2"><a class="reference internal" href="reference/functions/trianglemesh.html#raycast-return-value"><code class="docutils literal notranslate"><span class="pre">raycast</span></code> return value</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="reference/functions/heightfield.html">HeightField methods</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="reference/functions/heightfield.html#instance-methods">Instance methods</a></li>
+<li class="toctree-l2"><a class="reference internal" href="reference/functions/heightfield.html#overlaps-return-value"><code class="docutils literal notranslate"><span class="pre">overlaps</span></code> return value</a></li>
+<li class="toctree-l2"><a class="reference internal" href="reference/functions/heightfield.html#raycast-return-value"><code class="docutils literal notranslate"><span class="pre">raycast</span></code> return value</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="reference/functions/rigidbody.html">RigidBody methods</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="reference/functions/rigidbody.html#class-methods">Class methods</a></li>
+<li class="toctree-l2"><a class="reference internal" href="reference/functions/rigidbody.html#instance-methods">Instance methods</a></li>
+<li class="toctree-l2"><a class="reference internal" href="reference/functions/rigidbody.html#apply-force-and-apply-impulse"><code class="docutils literal notranslate"><span class="pre">apply_force</span></code> and <code class="docutils literal notranslate"><span class="pre">apply_impulse</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="reference/functions/rigidbody.html#accumulator-behaviour">Accumulator behaviour</a></li>
+<li class="toctree-l2"><a class="reference internal" href="reference/functions/rigidbody.html#waking-a-sleeping-body">Waking a sleeping body</a></li>
+<li class="toctree-l2"><a class="reference internal" href="reference/functions/rigidbody.html#debug-lines"><code class="docutils literal notranslate"><span class="pre">debug_lines</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="reference/functions/distancejoint.html">DistanceJoint properties</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="reference/functions/distancejoint.html#properties">Properties</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="reference/functions/joint.html">Joint properties</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="reference/functions/joint.html#properties">Properties</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="reference/functions/world.html">World methods</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="reference/functions/world.html#body-management">Body management</a></li>
+<li class="toctree-l2"><a class="reference internal" href="reference/functions/world.html#joint-management">Joint management</a></li>
+<li class="toctree-l2"><a class="reference internal" href="reference/functions/world.html#queries">Queries</a></li>
+<li class="toctree-l2"><a class="reference internal" href="reference/functions/world.html#state-recording-replay">State recording / replay</a></li>
+<li class="toctree-l2"><a class="reference internal" href="reference/functions/world.html#debug-draw">Debug Draw</a></li>
+<li class="toctree-l2"><a class="reference internal" href="reference/functions/world.html#simulation">Simulation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="reference/functions/world.html#error-cases">Error cases</a></li>
+<li class="toctree-l2"><a class="reference internal" href="reference/functions/world.html#add-joint"><code class="docutils literal notranslate"><span class="pre">add_joint</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="reference/functions/world.html#the-other-add-joint-methods">The other <code class="docutils literal notranslate"><span class="pre">add_*_joint</span></code> methods</a></li>
+<li class="toctree-l2"><a class="reference internal" href="reference/functions/world.html#step"><code class="docutils literal notranslate"><span class="pre">step</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="reference/functions/world.html#on-remove-body-remove-joint">On <code class="docutils literal notranslate"><span class="pre">remove_body</span></code> / <code class="docutils literal notranslate"><span class="pre">remove_joint</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="reference/functions/worldsnapshot.html">WorldSnapshot methods</a></li>
+<li class="toctree-l1"><a class="reference internal" href="reference/functions/charactermover.html">CharacterMover methods</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="reference/functions/charactermover.html#methods">Methods</a></li>
+<li class="toctree-l2"><a class="reference internal" href="reference/functions/charactermover.html#error-cases">Error cases</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Project</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Known v1 limitations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="roadmap.html">Roadmap</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="roadmap.html#shapes">Shapes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="roadmap.html#joints">Joints</a></li>
+<li class="toctree-l2"><a class="reference internal" href="roadmap.html#world-simulation">World / Simulation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="roadmap.html#body">Body</a></li>
+<li class="toctree-l2"><a class="reference internal" href="roadmap.html#collision">Collision</a></li>
+<li class="toctree-l2"><a class="reference internal" href="roadmap.html#utilities">Utilities</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="changelog.html">Changelog</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="changelog.html#unreleased">[Unreleased]</a></li>
+<li class="toctree-l2"><a class="reference internal" href="changelog.html#c0-2026-12-20">[2026c0] - 2026-12-20</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="changelog.html#added">Added</a></li>
+<li class="toctree-l3"><a class="reference internal" href="changelog.html#changed">Changed</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="changelog.html#b0-2026-09-19">[2026b0] - 2026-09-19</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="changelog.html#id1">Added</a></li>
+<li class="toctree-l3"><a class="reference internal" href="changelog.html#id2">Changed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="changelog.html#fixed">Fixed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="changelog.html#documented">Documented</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="changelog.html#initial-implementation">Initial implementation</a></li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">pybox3d</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Known v1 limitations</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="_sources/limitations.md.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="known-v1-limitations">
+<h1>Known v1 limitations<a class="headerlink" href="#known-v1-limitations" title="Link to this heading"></a></h1>
+<p>These are deliberate scope cuts for a “basic” first version, not bugs:</p>
+<ul class="simple">
+<li><p><strong>Single-point contacts, no persistent manifold</strong>: every <code class="docutils literal notranslate"><span class="pre">overlaps()</span></code>
+result (<code class="docutils literal notranslate"><span class="pre">ContactInfo</span></code>) carries exactly one representative contact
+point (each shape’s support point along the normal, averaged), not a
+full multi-point manifold. There’s also no warm-starting between
+simulation steps.</p></li>
+<li><p><strong>Approximate normal/penetration for round shapes</strong>: any pair involving
+a <code class="docutils literal notranslate"><span class="pre">Sphere</span></code> or <code class="docutils literal notranslate"><span class="pre">Capsule</span></code> (i.e. anything other than box-vs-box, which
+keeps its exact SAT) is resolved by a generic GJK/EPA core. On
+perfectly round shapes (e.g. sphere-vs-sphere) the polytope EPA
+refines only approximates the true curved surface, so the reported
+normal/penetration can be off by a few percent – fine for iterative
+contact response, but <code class="docutils literal notranslate"><span class="pre">overlaps()</span></code> shouldn’t be treated as an exact
+geometric query for round shapes. This imprecision scales with the
+<em>absolute size</em> of the shapes involved (float32’s relative precision
+gets coarser for larger numbers): a sphere resting on a very large
+static box (e.g. <code class="docutils literal notranslate"><span class="pre">half_extents</span></code> in the tens of meters) can pick up a
+small but persistent rolling drift over hundreds of steps from a
+contact point that isn’t quite centered, even with zero initial
+horizontal velocity – keep large “ground plane”-style boxes to a
+scale proportional to what’s resting on them, not orders of magnitude
+bigger, if this matters for your scene.</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">ConvexHull</span></code> accepts only a pre-computed convex vertex set</strong>: v1 has
+no incremental/quickhull construction from an arbitrary point cloud –
+the caller must already supply a convex hull’s vertices (at most
+<code class="docutils literal notranslate"><span class="pre">HULL_MAX_VERTICES</span></code>, currently 32, since shapes have no heap
+allocation – see <a class="reference internal" href="reference/classes/rigidbody.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">RigidBody</span></code></span></a>’s
+no-internal-heap-pointers design). <code class="docutils literal notranslate"><span class="pre">ConvexHull.raycast()</span></code> is also only
+approximated via the hull’s AABB rather than its exact surface, since
+that needs face data this v1 doesn’t compute.</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">ConvexHull</span></code>/<code class="docutils literal notranslate"><span class="pre">Compound</span></code> inertia is approximate</strong>: a hull’s mass/
+inertia is computed as if it were a solid box of the hull’s own local
+AABB (exact convex inertia needs a tetrahedron decomposition of the
+hull’s volume); a compound’s is the sum of each child’s own inertia
+(mass split equally across children) offset by the parallel-axis
+theorem using only the child’s position, not its local orientation.</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">Compound</span></code> doesn’t support nesting</strong>: a compound’s children can be
+<code class="docutils literal notranslate"><span class="pre">Box3D</span></code>/<code class="docutils literal notranslate"><span class="pre">Sphere</span></code>/<code class="docutils literal notranslate"><span class="pre">Capsule</span></code>/<code class="docutils literal notranslate"><span class="pre">ConvexHull</span></code>, but not another <code class="docutils literal notranslate"><span class="pre">Compound</span></code> –
+see <code class="docutils literal notranslate"><span class="pre">box3d/compound.h</span></code> for why (the no-heap-pointers constraint above
+makes a shape’s size depend on itself for a self-nesting union).</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">TriangleMesh</span></code>/<code class="docutils literal notranslate"><span class="pre">HeightField</span></code> are always static</strong>: <code class="docutils literal notranslate"><span class="pre">RigidBody.mesh()</span></code>/
+<code class="docutils literal notranslate"><span class="pre">.heightfield()</span></code> take no <code class="docutils literal notranslate"><span class="pre">mass</span></code> parameter, and setting <code class="docutils literal notranslate"><span class="pre">.mass</span></code> on one
+afterwards raises <code class="docutils literal notranslate"><span class="pre">ValueError</span></code> – these shapes are only meant as fixed
+level geometry. <code class="docutils literal notranslate"><span class="pre">contains_point()</span></code> always returns <code class="docutils literal notranslate"><span class="pre">False</span></code> (no
+well-defined “inside” for an open, possibly inconsistently-wound
+triangle soup without validating a closed manifold, which v1 doesn’t
+do), and <code class="docutils literal notranslate"><span class="pre">raycast()</span></code> is approximated via the shape’s AABB rather than
+its exact triangles, same as <code class="docutils literal notranslate"><span class="pre">ConvexHull.raycast()</span></code>. Both have a fixed
+size cap (<code class="docutils literal notranslate"><span class="pre">MESH_MAX_TRIANGLES</span></code> = 64; <code class="docutils literal notranslate"><span class="pre">HEIGHTFIELD_MAX_ROWS</span></code>/<code class="docutils literal notranslate"><span class="pre">_COLS</span></code> =
+16), same no-heap-allocation rationale as <code class="docutils literal notranslate"><span class="pre">ConvexHull</span></code>/<code class="docutils literal notranslate"><span class="pre">Compound</span></code>.
+Collision only supports mesh/height-field vs. a convex shape
+(<code class="docutils literal notranslate"><span class="pre">Box3D</span></code>/<code class="docutils literal notranslate"><span class="pre">Sphere</span></code>/<code class="docutils literal notranslate"><span class="pre">Capsule</span></code>/<code class="docutils literal notranslate"><span class="pre">ConvexHull</span></code>/<code class="docutils literal notranslate"><span class="pre">Compound</span></code>) – mesh-vs-mesh,
+mesh-vs-height-field, and height-field-vs-height-field pairs always
+report no overlap (both sides being static-only, this never comes up
+in <code class="docutils literal notranslate"><span class="pre">World.step()</span></code>, only if called directly via <code class="docutils literal notranslate"><span class="pre">.overlaps()</span></code>).</p></li>
+<li><p><strong>Contact restitution is linear-only; friction is full 6-DOF</strong>: a
+contact’s separating/restitution impulse doesn’t torque either body,
+but its friction impulse does (e.g. a sliding ball correctly picks up
+rolling spin). This asymmetry is deliberate: a fully coupled 6-DOF
+normal-constraint solve (closing velocity measured <em>at</em> the contact
+point, torquing both bodies) is the textbook-correct approach and was
+tried, but this project’s single-pass, non-iterative, non-warm-started
+solver isn’t stable with it for a body resting on an offset contact
+point (e.g. an upright capsule balanced on its round cap) – any
+existing rotation feeds back into the next step’s closing-velocity
+reading, and with no iteration to damp it, small errors compound into
+runaway spin over hundreds of steps instead of settling. Restitution
+below a small closing-speed threshold (matching Box2D’s
+<code class="docutils literal notranslate"><span class="pre">b2_velocityThreshold</span></code> technique) is also suppressed outright, to stop
+a resting contact’s frame-to-frame normal/point noise (see above) from
+reading as a repeated tiny “bounce.”</p></li>
+<li><p><strong>Angular-locking joints (Revolute/Prismatic/Weld/Wheel/Parallel) are
+velocity-only, no positional (Baumgarte) drift correction</strong>: every
+translation-constraining part of a joint (Distance, or the point/
+point-on-line part of Spherical/Revolute/Prismatic/Weld/Wheel) gets
+both a positional cleanup pass and a velocity constraint, matching
+contact resolution’s own two-phase pattern. The <em>rotation</em>-locking part
+of Revolute (non-hinge axes)/Prismatic (all 3 axes)/Weld (all 3 axes)/
+Wheel (non-axle axes)/Parallel (all 3 axes) only ever cancels relative
+<em>angular velocity</em> along the locked axes – it actively resists further
+drift under load, but there’s no corrective pull back to alignment if
+the two bodies are already misaligned (e.g. from accumulated
+floating-point error over many steps, or a hard external impulse). See
+<a class="reference internal" href="reference/classes/distancejoint.html"><span class="std std-doc">DistanceJoint</span></a>/<a class="reference internal" href="reference/classes/joint.html"><span class="std std-doc">Joint</span></a>.</p></li>
+<li><p><strong>Revolute has no angle limits</strong>: <code class="docutils literal notranslate"><span class="pre">enable_motor</span></code>/<code class="docutils literal notranslate"><span class="pre">motor_speed</span></code>/
+<code class="docutils literal notranslate"><span class="pre">max_motor_effort</span></code> drive relative angular velocity around the hinge
+axis, but there’s no <code class="docutils literal notranslate"><span class="pre">min_angle</span></code>/<code class="docutils literal notranslate"><span class="pre">max_angle</span></code> the way Prismatic/Wheel
+have <code class="docutils literal notranslate"><span class="pre">min_translation</span></code>/<code class="docutils literal notranslate"><span class="pre">max_translation</span></code> – tracking a hinge’s
+accumulated rotation angle needs swing-twist quaternion decomposition,
+not implemented in v1. See <a class="reference internal" href="roadmap.html"><span class="std std-doc">Roadmap</span></a> and GitHub Issues.</p></li>
+<li><p><strong>Motor Joint’s linear and angular springs are fully decoupled</strong>: each
+applies a pure linear-only or pure angular-only impulse (no torque arm
+coupling the two), deliberately mirroring how contact resolution keeps
+its own restitution impulse linear-only for solver stability (see
+above) – a single coupled 6-DOF spring wasn’t attempted given that
+precedent.</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">DistanceJoint</span></code>’s positional correction is still center-only</strong>: the
+velocity-phase constraint impulse is applied at the actual world-space
+anchor points (torquing both bodies, closing the old “zero torque arm”
+gap), but the separate Baumgarte-style positional-drift cleanup pass
+still just translates each body’s whole center along the
+anchor-to-anchor direction rather than accounting for the anchor’s own
+offset – a v1 simplification, consistent with contact resolution’s own
+linear-only position pass (see above).</p></li>
+<li><p><strong>Joint/contact solver iteration count is fixed per <code class="docutils literal notranslate"><span class="pre">World</span></code>, not
+adaptive</strong>: <code class="docutils literal notranslate"><span class="pre">World.solver_iterations</span></code> (default 4) runs that many
+velocity-resolution passes over every joint and contact each step, and
+(for joints only) that many <em>positional</em> Gauss-Seidel passes too –
+this is what actually fixes most of the old joint-chain-sag problem,
+since sag was predominantly positional, not a velocity-constraint
+issue. It substantially reduces, but doesn’t eliminate, sag: an 8-link
+chain that stretched to ~215% of its total <code class="docutils literal notranslate"><span class="pre">rest_length</span></code> at 1 iteration
+settles to ~108% at the default of 4, and ~102% at 8 – there’s no
+free per-step convergence check, so a short/lightly-loaded chain pays
+the same iteration count as a long/heavy one. Contacts are only
+velocity-iterated, not position-iterated (their fixed penetration
+reading from detection time would make a repeated position pass
+over-correct – see the <code class="docutils literal notranslate"><span class="pre">b3_world_step</span></code> comment in <code class="docutils literal notranslate"><span class="pre">world.c</span></code>), so
+stacking behavior doesn’t benefit from <code class="docutils literal notranslate"><span class="pre">solver_iterations</span></code> the way
+joint chains do.</p></li>
+<li><p><strong>Contact events are polled, not a registered callback</strong>:
+<code class="docutils literal notranslate"><span class="pre">World.contacts_began</span></code>/<code class="docutils literal notranslate"><span class="pre">.contacts_ended</span></code> are read after each
+<code class="docutils literal notranslate"><span class="pre">World.step()</span></code> call, rather than the library invoking a
+Python-supplied listener function mid-step. Deliberate: <code class="docutils literal notranslate"><span class="pre">libbox3d</span></code>
+(the C core <code class="docutils literal notranslate"><span class="pre">World.step()</span></code> calls into) has zero Python dependency by
+design, so it can only ever expose queryable event <em>lists</em>, not call
+back into Python itself – a callback-based API would have to live
+entirely in the Python binding layer anyway, and polling avoids
+reentrancy concerns (a listener callback firing partway through a
+step, while the solver is still mutating bodies) for no real loss of
+expressiveness.</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">contacts_ended</span></code> also fires when a pair falls asleep together, not
+just on genuine separation</strong>: once both bodies in a touching pair are
+static/asleep, that pair is excluded from collision entirely (the
+performance <code class="docutils literal notranslate"><span class="pre">World.sleeping_enabled</span></code> exists for) – so it “ends” from
+the event tracking’s perspective even though the bodies are still
+physically touching, and “begins” again the moment either one wakes.</p></li>
+<li><p><strong>Broad phase is sort-and-sweep, not a dynamic BVH tree</strong>: bodies’
+AABBs are sorted and swept along the X axis fresh every step (O(n log
+n)) to find candidate pairs, rather than an incrementally-maintained
+bounding-volume tree with insert/remove/refit and a rotation
+heuristic. This still turns the original naive O(n²) body-pair scan
+into a real broad phase for the common case of a handful of nearby
+bodies among many – just a simpler algorithm than a from-scratch
+dynamic tree, which is a substantially larger amount of machinery
+(Box2D’s incremental dynamic AABB tree is on the order of 500 lines by
+itself) for a library whose collision detection was already documented
+as targeting “the small body counts this basic library targets.”</p></li>
+<li><p><strong>Sleeping is per-body, not full connected-component islands</strong>: each
+dynamic body tracks its own sleep timer independently (see
+<code class="docutils literal notranslate"><span class="pre">RigidBody.is_sleeping</span></code>/<code class="docutils literal notranslate"><span class="pre">World.sleep_time_threshold</span></code>), rather than
+b3_world_step computing connected components over the contact/joint
+graph and sleeping/waking a whole group of touching bodies together.
+In practice this means one body in a resting stack or a jointed chain
+can fall asleep slightly before or after its neighbors, rather than
+the whole group settling in lockstep – a minor visual inconsistency
+in some scenes, not a correctness issue (a joint/contact between an
+awake and a sleeping body is still fully resolved each step, and
+naturally wakes the sleeping side if that resolution gives it an
+above-threshold velocity – see the <code class="docutils literal notranslate"><span class="pre">b3_world_step</span></code> comment in
+<code class="docutils literal notranslate"><span class="pre">world.c</span></code>).</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">CharacterMover</span></code> is discrete, not continuous/swept collision</strong>: like
+everything else in this library (see the round-shape/GJK-EPA notes
+above), <code class="docutils literal notranslate"><span class="pre">.move()</span></code> resolves overlaps via discrete push-out + slide
+(test after the fact, then correct), not a true continuous/swept
+sweep-test-before-you-move. A character moving fast enough relative to
+a thin obstacle in a single call can still tunnel straight through it
+without ever registering an overlap, the same caveat <code class="docutils literal notranslate"><span class="pre">b3_World</span></code>’s own
+contacts already have. Keep <code class="docutils literal notranslate"><span class="pre">displacement</span></code> per call small relative to
+the thinnest obstacle in the scene if this matters.</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">CharacterMover.move()</span></code>’s push-out only ever resolves the single
+worst-penetrating overlap per iteration</strong>: with <code class="docutils literal notranslate"><span class="pre">max_slide_iterations</span></code>
+(default 4) passes, this converges fine for the common case of one or
+two obstacles, but a character wedged into a tight corner against
+several overlapping shapes at once may need more iterations than the
+default to fully resolve in a single <code class="docutils literal notranslate"><span class="pre">move()</span></code> call (it’ll finish
+resolving over the next few calls instead, which is usually
+imperceptible at typical frame rates, but is worth knowing about if you
+see a one-frame partial-penetration flicker in a cluttered scene).</p></li>
+<li><p><strong>Debug Draw is wireframe line segments only, no rendering backend</strong>:
+<code class="docutils literal notranslate"><span class="pre">RigidBody.debug_lines()</span></code>/<code class="docutils literal notranslate"><span class="pre">World.debug_contacts()</span></code>/
+<code class="docutils literal notranslate"><span class="pre">.debug_joint_anchors()</span></code> return plain <code class="docutils literal notranslate"><span class="pre">Vec3</span></code> pairs – turning them into
+pixels (or anything else) is entirely up to the caller, by design (this
+project has no GUI/rendering dependency at all, in v1 or otherwise).
+<code class="docutils literal notranslate"><span class="pre">ConvexHull.debug_lines()</span></code> draws its AABB, not an exact wireframe (v1
+has no computed edge topology for an arbitrary vertex set – see
+<code class="docutils literal notranslate"><span class="pre">ConvexHull</span></code>’s own limitation above); <code class="docutils literal notranslate"><span class="pre">Sphere</span></code>/<code class="docutils literal notranslate"><span class="pre">Capsule</span></code> circles are
+<code class="docutils literal notranslate"><span class="pre">B3_DEBUG_CIRCLE_SEGMENTS</span></code>-sided (16) polygon approximations, not exact
+curves. <code class="docutils literal notranslate"><span class="pre">World.debug_contacts()</span></code> re-scans every body pair fresh
+(independent of the sort-and-sweep broad phase <code class="docutils literal notranslate"><span class="pre">World.step()</span></code> itself
+uses, and <em>not</em> filtered by Filter joints – see its own docstring),
+so it’s meant for occasional visualization calls, not every step of a
+performance-critical simulation.</p></li>
+</ul>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="reference/functions/charactermover.html" class="btn btn-neutral float-left" title="CharacterMover methods" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="roadmap.html" class="btn btn-neutral float-right" title="Roadmap" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Algaves.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>
